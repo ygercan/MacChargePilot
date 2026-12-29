@@ -450,8 +450,8 @@ public enum ChargeEngine {
             return (next, ChargeDirective(
                 mode: settings.sailingEnabled ? .sailing : .acBypass,
                 hardwareAction: action,
-                shouldDisablePowerUIMCL: powerUIEnabled && backend == .smcDirect,
                 desiredPowerUILimit: (backend == .nativePowerUIAndAdapter && targetLimit >= 80) ? targetLimit : nil,
+                shouldDisablePowerUIMCL: powerUIEnabled && backend == .smcDirect,
                 magSafeLED: settings.magSafeLEDSyncEnabled ? .green : nil,
                 preventSystemSleep: action == .cutAdapterForDischarge,
                 statusSummary: "Limit \(targetLimit)% reached • AC Bypass",
@@ -488,8 +488,8 @@ public enum ChargeEngine {
         return (next, ChargeDirective(
             mode: .normalCharging,
             hardwareAction: .allowCharging,
-            shouldDisablePowerUIMCL: powerUIEnabled && backend == .smcDirect,
             desiredPowerUILimit: (backend == .nativePowerUIAndAdapter && targetLimit >= 80) ? targetLimit : nil,
+            shouldDisablePowerUIMCL: powerUIEnabled && backend == .smcDirect,
             magSafeLED: settings.magSafeLEDSyncEnabled ? .orange : nil,
             preventSystemSleep: keepAwake,
             statusSummary: "Charging toward \(targetLimit)%"

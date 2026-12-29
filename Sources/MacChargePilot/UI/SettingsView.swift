@@ -604,7 +604,7 @@ struct SettingsView: View {
         guard let data = coordinator.exportHistoryData() else { return }
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.json]
-        panel.nameFieldString = "macchargepilot-battery-history.json"
+        panel.nameFieldStringValue = "macchargepilot-battery-history.json"
         if panel.runModal() == .OK, let url = panel.url {
             try? data.write(to: url, options: .atomic)
         }

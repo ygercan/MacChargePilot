@@ -91,7 +91,7 @@ final class EnergyInspectorService {
         var usage = rusage_info_v4()
         let result: Int32 = withUnsafeMutablePointer(to: &usage) { ptr in
             ptr.withMemoryRebound(to: rusage_info_t?.self, capacity: 1) { rawPtr in
-                proc_pid_rusage(pid, RUSAGE_INFO_V4, rawPtr)
+                proc_pid_rusage(pid, Int32(RUSAGE_INFO_V4), rawPtr)
             }
         }
         guard result == 0 else { return nil }

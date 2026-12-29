@@ -11,9 +11,9 @@ final class GlobalHotkeyService {
     private var eventHandlerRef: EventHandlerRef?
     private var hotKeyRefs: [UInt32: EventHotKeyRef] = [:]
 
-    private static let signature: OSType = 0x4D435048 // 'MCPH'
-    private static let topUpID: UInt32 = 1
-    private static let lowPowerID: UInt32 = 2
+    nonisolated private static let signature: OSType = 0x4D435048 // 'MCPH'
+    nonisolated private static let topUpID: UInt32 = 1
+    nonisolated private static let lowPowerID: UInt32 = 2
     private static weak var activeInstance: GlobalHotkeyService?
 
     func update(settings: AppSettings) {
@@ -60,7 +60,7 @@ final class GlobalHotkeyService {
                     nil,
                     &hotKeyID
                 )
-                guard err == noErr, hotKeyID.signature == GlobalHotkeyService.signature else {
+                guard err == OSStatus(noErr), hotKeyID.signature == GlobalHotkeyService.signature else {
                     return OSStatus(eventNotHandledErr)
                 }
 
@@ -73,7 +73,7 @@ final class GlobalHotkeyService {
                         service.onLowPowerTriggered?()
                     }
                 }
-                return noErr
+                return OSStatus(noErr)
             },
             1,
             &eventSpec,
@@ -81,7 +81,7 @@ final class GlobalHotkeyService {
             &handler
         )
 
-        if status == noErr {
+        if status == OSStatus(noErr) {
             eventHandlerRef = handler
         }
     }
@@ -97,7 +97,7 @@ final class GlobalHotkeyService {
             0,
             &hotKeyRef
         )
-        if status == noErr, let hotKeyRef {
+        if status == OSStatus(noErr), let hotKeyRef {
             hotKeyRefs[id] = hotKeyRef
         }
     }
