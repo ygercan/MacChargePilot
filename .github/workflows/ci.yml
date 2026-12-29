@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Run unit tests
+        run: |
+          set -o pipefail
+          if ! swift test --verbose 2>&1 | tee test.log; then
+            grep -E "error:|fatal error:|failed|XCTAssert" test.log | head -n 15 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit 1
+          fi
+
+      - name: Build arm64 App, Helper, ZIP, and DMG
+        env:
+          CREATE_ZIP: "1"
+          CREATE_DMG: "1"
+        run: |
+          set -o pipefail
+          chmod +x scripts/build.sh scripts/install-helper.sh scripts/uninstall-helper.sh
+          if ! ./scripts/build.sh 2>&1 | tee build.log; then
+            grep -E "error:|fatal error:|undefined symbol|ld:" build.log | head -n 15 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit 1
+          fi
+          lipo -info build/MacChargePilot.app/Contents/MacOS/MacChargePilot
+          lipo -info build/MacChargePilot.app/Contents/MacOS/MacChargePilotHelper
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MacChargePilot-macos-arm64
+          path: |
+            build/MacChargePilot-*.dmg
+            build/MacChargePilot-*.dmg.sha256
+            build/MacChargePilot-*.zip
+            build/MacChargePilot-*.zip.sha256
+          if-no-files-found: error
