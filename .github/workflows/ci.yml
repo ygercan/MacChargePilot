@@ -32,6 +32,54 @@ jobs:
       - name: Show Swift version
         run: swift --version
 
+      - name: Validate localizations
+        run: |
+          plutil -lint Resources/en.lproj/Localizable.strings Resources/tr.lproj/Localizable.strings
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          def load_strings(path):
+              text = pathlib.Path(path).read_text(encoding="utf-8")
+              entries = {}
+              dups = []
+              for m in re.finditer(r'^\s*"((?:\\.|[^"\\])*)"\s*=\s*"((?:\\.|[^"\\])*)"\s*;', text, re.M):
+                  k, v = m.group(1), m.group(2)
+                  if k in entries:
+                      dups.append(k)
+                  entries[k] = v
+              return entries, dups
+
+          en, en_dups = load_strings("Resources/en.lproj/Localizable.strings")
+          tr, tr_dups = load_strings("Resources/tr.lproj/Localizable.strings")
+          errors = []
+          if en_dups: errors.append(f"Duplicate keys in en: {en_dups}")
+          if tr_dups: errors.append(f"Duplicate keys in tr: {tr_dups}")
+          if set(en) != set(tr):
+              if set(en) - set(tr): errors.append(f"Missing in tr: {sorted(set(en) - set(tr))}")
+              if set(tr) - set(en): errors.append(f"Missing in en: {sorted(set(tr) - set(en))}")
+
+          spec_re = re.compile(r"%(?!%)[0-9.]*[@df]")
+          for k in sorted(set(en) & set(tr)):
+              es = spec_re.findall(en[k])
+              ts = spec_re.findall(tr[k])
+              if es != ts:
+                  errors.append(f"Format mismatch for '{k}': en={es} vs tr={ts}")
+
+          used = set()
+          for p in pathlib.Path("Sources/MacChargePilot").rglob("*.swift"):
+              src = p.read_text(encoding="utf-8")
+              for m in re.finditer(r'L10n\.(?:tr|fmt)\(\s*"([^"]+)"', src):
+                  used.add(m.group(1))
+          missing = sorted(used - set(en))
+          if missing:
+              errors.append(f"Keys used in Swift but missing in Localizable.strings: {missing}")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print(f"OK: {len(en)} localized keys verified (en/tr parity & {len(used)} referenced keys).")
+          PY
+
       - name: Run unit tests
         run: |
           set -o pipefail

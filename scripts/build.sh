@@ -30,6 +30,11 @@ echo "Generating app icon..."
 swift "${ROOT_DIR}/scripts/generate-icon.swift" "${ICON_PATH}"
 cp "${ICON_PATH}" "${BUNDLE_DIR}/Contents/Resources/AppIcon.icns"
 
+echo "Validating and bundling localizations..."
+plutil -lint "${ROOT_DIR}/Resources/en.lproj/Localizable.strings" "${ROOT_DIR}/Resources/tr.lproj/Localizable.strings"
+cp -R "${ROOT_DIR}/Resources/en.lproj" "${BUNDLE_DIR}/Contents/Resources/"
+cp -R "${ROOT_DIR}/Resources/tr.lproj" "${BUNDLE_DIR}/Contents/Resources/"
+
 cp "${ROOT_DIR}/scripts/install-helper.sh" "${BUNDLE_DIR}/Contents/Resources/install-helper.sh"
 cp "${ROOT_DIR}/scripts/uninstall-helper.sh" "${BUNDLE_DIR}/Contents/Resources/uninstall-helper.sh"
 chmod +x "${BUNDLE_DIR}/Contents/Resources/install-helper.sh" "${BUNDLE_DIR}/Contents/Resources/uninstall-helper.sh"

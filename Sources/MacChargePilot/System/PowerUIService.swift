@@ -95,7 +95,7 @@ final class PowerUIService: @unchecked Sendable {
         await withCheckedContinuation { continuation in
             queue.async {
                 guard self.isMCLSupported, let client = self.client else {
-                    continuation.resume(returning: (false, "Native PowerUI Charge Limit is unavailable on this Mac."))
+                    continuation.resume(returning: (false, L10n.tr("powerui.unavailable")))
                     return
                 }
 
@@ -109,7 +109,7 @@ final class PowerUIService: @unchecked Sendable {
                       let setImp = class_getMethodImplementation(type(of: client), setLimitSel),
                       let enableImp = class_getMethodImplementation(type(of: client), enableSel),
                       let disableImp = class_getMethodImplementation(type(of: client), disableSel) else {
-                    continuation.resume(returning: (false, "Required PowerUI charge-limit selectors are missing."))
+                    continuation.resume(returning: (false, L10n.tr("powerui.missing_selectors")))
                     return
                 }
 
@@ -123,8 +123,8 @@ final class PowerUIService: @unchecked Sendable {
                     let setFull = setFn(client, setLimitSel, 100, &err)
                     let ok = disabled && setFull
                     let msg = ok
-                        ? "Native charge limit disabled (100%)."
-                        : (err?.localizedDescription ?? "Could not disable native charge limit.")
+                        ? L10n.tr("powerui.disabled_ok")
+                        : (err?.localizedDescription ?? L10n.tr("powerui.disable_failed"))
                     continuation.resume(returning: (ok, msg))
                 } else {
                     let clamped = UInt8(max(80, min(95, targetLimit)))
@@ -132,8 +132,8 @@ final class PowerUIService: @unchecked Sendable {
                     let okEnable = enableFn(client, enableSel, &err)
                     let ok = okSet && okEnable
                     let msg = ok
-                        ? "Native charge limit set to \(clamped)%."
-                        : (err?.localizedDescription ?? "Could not apply native charge limit.")
+                        ? L10n.fmt("powerui.set_ok", Int(clamped))
+                        : (err?.localizedDescription ?? L10n.tr("powerui.set_failed"))
                     continuation.resume(returning: (ok, msg))
                 }
             }

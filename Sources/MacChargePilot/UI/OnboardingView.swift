@@ -21,9 +21,9 @@ struct OnboardingView: View {
                     .foregroundStyle(MacSignatureStyle.accent)
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("MacChargePilot")
+                    Text(L10n.tr("app.name"))
                         .font(.title2.bold())
-                    Text("Choose how you want to protect your Apple Silicon battery.")
+                    Text(L10n.tr("onboarding.subtitle"))
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 }
@@ -31,26 +31,26 @@ struct OnboardingView: View {
 
             HStack(alignment: .top, spacing: 12) {
                 modeCard(
-                    title: "Native Mode",
-                    badge: "Zero Root",
+                    title: L10n.tr("onboarding.native.title"),
+                    badge: L10n.tr("onboarding.native.badge"),
                     badgeColor: .green,
                     bullets: [
-                        "Uses macOS 26.4+ PowerUI (80–100%)",
-                        "Live watts, 3-cell temps & USB-PD X-Ray",
-                        "Local health history & Swift Charts",
-                        "Custom battery & unplug alerts"
+                        L10n.tr("onboarding.native.b1"),
+                        L10n.tr("onboarding.native.b2"),
+                        L10n.tr("onboarding.native.b3"),
+                        L10n.tr("onboarding.native.b4")
                     ]
                 )
 
                 modeCard(
-                    title: "Full SMC Mode",
-                    badge: "Optional Helper",
+                    title: L10n.tr("onboarding.full.title"),
+                    badge: L10n.tr("onboarding.full.badge"),
                     badgeColor: MacSignatureStyle.accent,
                     bullets: [
-                        "20–100% custom limit & true AC Bypass",
-                        "Sailing Mode & Heat Protection",
-                        "Forced Discharge & 5-step Calibration",
-                        "MagSafe 3 LED & instant Auto LPM"
+                        L10n.tr("onboarding.full.b1"),
+                        L10n.tr("onboarding.full.b2"),
+                        L10n.tr("onboarding.full.b3"),
+                        L10n.tr("onboarding.full.b4")
                     ]
                 )
             }
@@ -67,7 +67,7 @@ struct OnboardingView: View {
             .adaptiveCardSurface(fillOpacity: 0.08, strokeOpacity: 0.14, cornerRadius: 10)
 
             Toggle(
-                "Launch at Login (off by default)",
+                L10n.tr("onboarding.launch_at_login"),
                 isOn: Binding(
                     get: { launchAtLoginService.isEnabled },
                     set: { launchAtLoginService.setEnabled($0) }
@@ -81,12 +81,12 @@ struct OnboardingView: View {
                     .foregroundStyle(.orange)
             }
 
-            Text("Zero telemetry. No background network traffic unless you enable weekly update checks in Settings.")
+            Text(L10n.tr("onboarding.privacy_note"))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
 
             HStack {
-                Button("Continue in Native Mode") {
+                Button(L10n.tr("onboarding.continue_native")) {
                     coordinator.settings.hasCompletedOnboarding = true
                     onDismiss()
                 }
@@ -95,7 +95,7 @@ struct OnboardingView: View {
                 Spacer()
 
                 if coordinator.capabilities.isHelperConnected {
-                    Button("Done") {
+                    Button(L10n.tr("common.done")) {
                         coordinator.settings.hasCompletedOnboarding = true
                         onDismiss()
                     }
@@ -107,10 +107,10 @@ struct OnboardingView: View {
                         if coordinator.isInstallingHelper {
                             HStack(spacing: 6) {
                                 ProgressView().controlSize(.small)
-                                Text("Installing…")
+                                Text(L10n.tr("onboarding.installing"))
                             }
                         } else {
-                            Text("Install Privileged Helper…")
+                            Text(L10n.tr("onboarding.install_helper"))
                         }
                     }
                     .adaptivePrimaryButtonStyle()
@@ -119,17 +119,17 @@ struct OnboardingView: View {
             }
         }
         .padding(24)
-        .frame(width: 540)
+        .frame(width: 560)
     }
 
     private var statusLine: String {
         if coordinator.capabilities.isHelperConnected {
-            return "Helper connected • Active backend: \(coordinator.activeBackend.displayName)"
+            return L10n.fmt("onboarding.status.helper_connected", coordinator.activeBackend.localizedDisplayName)
         }
         if coordinator.powerUISupported {
-            return "Detected: Native PowerUI Charge Limit supported on this Mac."
+            return L10n.tr("onboarding.status.native_supported")
         }
-        return "Detected: Telemetry ready. Install the optional helper to control charging."
+        return L10n.tr("onboarding.status.telemetry_ready")
     }
 
     private func modeCard(title: String, badge: String, badgeColor: Color, bullets: [String]) -> some View {

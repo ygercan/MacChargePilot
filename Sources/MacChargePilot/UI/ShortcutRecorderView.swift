@@ -19,14 +19,14 @@ struct ShortcutRecorderView: View {
                     startRecording()
                 }
             } label: {
-                Text(isRecording ? "Press shortcut…" : shortcut.displayString)
+                Text(isRecording ? L10n.tr("shortcut.press") : shortcut.displayString)
                     .font(.caption.weight(.medium).monospaced())
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
             }
             .adaptiveSecondaryButtonStyle()
             .controlSize(.small)
-            .accessibilityLabel("Record global keyboard shortcut")
+            .accessibilityLabel(L10n.tr("shortcut.accessibility"))
 
             if let validationNote {
                 Text(validationNote)
@@ -82,7 +82,7 @@ struct ShortcutRecorderView: View {
                 validationNote = nil
                 stopRecording()
             } else {
-                validationNote = "Use 2+ modifiers + key"
+                validationNote = L10n.tr("shortcut.hint_modifiers")
             }
             return nil
         }

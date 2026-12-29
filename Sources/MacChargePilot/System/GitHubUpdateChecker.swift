@@ -83,7 +83,7 @@ final class GitHubUpdateChecker: ObservableObject {
                 let delegate = RedirectStopperDelegate()
                 let (_, response) = try await URLSession.shared.data(for: request, delegate: delegate)
                 guard let httpResponse = response as? HTTPURLResponse else {
-                    if !isAutomatic { state = .failed("Unexpected network response.") }
+                    if !isAutomatic { state = .failed(L10n.tr("update.err.unexpected")) }
                     return
                 }
 
@@ -98,15 +98,15 @@ final class GitHubUpdateChecker: ObservableObject {
                     state = isAutomatic ? .idle : .upToDate(current: currentString)
                     return
                 } else if httpResponse.statusCode == 403 || httpResponse.statusCode == 429 {
-                    if !isAutomatic { state = .failed("Rate limited by GitHub.") }
+                    if !isAutomatic { state = .failed(L10n.tr("update.err.rate_limited")) }
                     return
                 } else {
-                    if !isAutomatic { state = .failed("GitHub returned status \(httpResponse.statusCode).") }
+                    if !isAutomatic { state = .failed(L10n.fmt("update.err.http_status", httpResponse.statusCode)) }
                     return
                 }
 
                 guard let resolvedURL else {
-                    if !isAutomatic { state = .failed("Could not determine latest release.") }
+                    if !isAutomatic { state = .failed(L10n.tr("update.err.no_latest")) }
                     return
                 }
 
@@ -114,7 +114,7 @@ final class GitHubUpdateChecker: ObservableObject {
                     guard let latestVersion = SemanticVersion(string: tag),
                           let currentVersion = SemanticVersion(string: currentString)
                     else {
-                        if !isAutomatic { state = .failed("Could not parse release version.") }
+                        if !isAutomatic { state = .failed(L10n.tr("update.err.parse_version")) }
                         return
                     }
 
@@ -128,10 +128,10 @@ final class GitHubUpdateChecker: ObservableObject {
                     lastCheckedAt = Date()
                     state = isAutomatic ? .idle : .upToDate(current: currentString)
                 } else {
-                    if !isAutomatic { state = .failed("Could not determine latest release.") }
+                    if !isAutomatic { state = .failed(L10n.tr("update.err.no_latest")) }
                 }
             } catch {
-                if !isAutomatic { state = .failed("Could not check for updates.") }
+                if !isAutomatic { state = .failed(L10n.tr("update.err.network")) }
             }
         }
     }

@@ -44,11 +44,11 @@ struct SettingsView: View {
     var body: some View {
         NavigationSplitView {
             List(SettingsSection.allCases, selection: $selectedSection) { section in
-                Label(section.rawValue, systemImage: section.symbolName)
+                Label(section.localizedTitle, systemImage: section.symbolName)
                     .tag(section)
             }
             .listStyle(.sidebar)
-            .navigationSplitViewColumnWidth(min: 190, ideal: 205, max: 220)
+            .navigationSplitViewColumnWidth(min: 190, ideal: 205, max: 225)
             .toolbar(removing: .sidebarToggle)
         } detail: {
             detailContent
@@ -83,10 +83,10 @@ struct SettingsView: View {
 
     private var generalPane: some View {
         Form {
-            Section("Core") {
-                Toggle("Enable charge limiting", isOn: $coordinator.settings.isChargeLimitingEnabled)
+            Section(L10n.tr("settings.general.core")) {
+                Toggle(L10n.tr("settings.general.enable_limiting"), isOn: $coordinator.settings.isChargeLimitingEnabled)
                 Toggle(
-                    "Launch at Login",
+                    L10n.tr("settings.general.launch_at_login"),
                     isOn: Binding(
                         get: { launchAtLoginService.isEnabled },
                         set: { launchAtLoginService.setEnabled($0) }
@@ -95,35 +95,35 @@ struct SettingsView: View {
                 if let error = launchAtLoginService.lastError {
                     Text(error).font(.caption2).foregroundStyle(.orange)
                 }
-                Toggle("Use raw hardware battery percentage", isOn: $coordinator.settings.useHardwarePercentage)
+                Toggle(L10n.tr("settings.general.use_hardware_pct"), isOn: $coordinator.settings.useHardwarePercentage)
             }
 
-            Section("Menu Bar Display") {
-                Picker("Display Format", selection: $coordinator.settings.menuBarDisplayMode) {
+            Section(L10n.tr("settings.general.menubar")) {
+                Picker(L10n.tr("settings.general.display_format"), selection: $coordinator.settings.menuBarDisplayMode) {
                     ForEach(MenuBarDisplayMode.allCases) { mode in
-                        Text(mode.title).tag(mode)
+                        Text(mode.localizedTitle).tag(mode)
                     }
                 }
             }
 
-            Section("Sleep Behavior") {
-                Picker("When Mac sleeps", selection: $coordinator.settings.sleepBehavior) {
+            Section(L10n.tr("settings.general.sleep")) {
+                Picker(L10n.tr("settings.general.when_sleeps"), selection: $coordinator.settings.sleepBehavior) {
                     ForEach(SleepChargeBehavior.allCases) { option in
-                        Text(option.title).tag(option)
+                        Text(option.localizedTitle).tag(option)
                     }
                 }
-                Text(coordinator.settings.sleepBehavior.summary)
+                Text(coordinator.settings.sleepBehavior.localizedSummary)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
-            Section("Global Shortcuts (2+ modifiers required)") {
-                Toggle("Top Up 100% shortcut", isOn: $coordinator.settings.topUpShortcutEnabled)
-                LabeledContent("Top Up Shortcut") {
+            Section(L10n.tr("settings.general.shortcuts")) {
+                Toggle(L10n.tr("settings.general.top_up_shortcut_toggle"), isOn: $coordinator.settings.topUpShortcutEnabled)
+                LabeledContent(L10n.tr("settings.general.top_up_shortcut_label")) {
                     ShortcutRecorderView(shortcut: $coordinator.settings.topUpShortcut)
                 }
-                Toggle("Low Power Mode shortcut", isOn: $coordinator.settings.lowPowerShortcutEnabled)
-                LabeledContent("Low Power Shortcut") {
+                Toggle(L10n.tr("settings.general.lpm_shortcut_toggle"), isOn: $coordinator.settings.lowPowerShortcutEnabled)
+                LabeledContent(L10n.tr("settings.general.lpm_shortcut_label")) {
                     ShortcutRecorderView(shortcut: $coordinator.settings.lowPowerShortcut)
                 }
             }
@@ -140,9 +140,9 @@ struct SettingsView: View {
         let canDischarge = coordinator.activeBackend.supportsDischarge(capabilities: coordinator.capabilities)
 
         return Form {
-            Section("Charge Limit") {
+            Section(L10n.tr("settings.charging.limit_section")) {
                 if arbitrary {
-                    LabeledContent("Target Limit") {
+                    LabeledContent(L10n.tr("settings.charging.target_limit")) {
                         Text("\(coordinator.settings.chargeLimitPercent)%")
                             .monospacedDigit()
                             .fontWeight(.semibold)
@@ -156,24 +156,24 @@ struct SettingsView: View {
                         step: 5
                     )
                 } else {
-                    Picker("Native Charge Limit", selection: Binding(
+                    Picker(L10n.tr("settings.charging.native_limit"), selection: Binding(
                         get: { coordinator.settings.chargeLimitPercent },
                         set: { coordinator.setChargeLimit($0) }
                     )) {
                         ForEach(coordinator.powerUIAvailableLimits, id: \.self) { limit in
-                            Text(limit >= 100 ? "100% (Off)" : "\(limit)%").tag(limit)
+                            Text(limit >= 100 ? L10n.tr("settings.charging.native_off_option") : "\(limit)%").tag(limit)
                         }
                     }
-                    Text("Sub-80% limits, Sailing Mode, and Discharge require the optional Privileged Helper.")
+                    Text(L10n.tr("settings.charging.sub80_note"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
 
-            Section("Sailing Mode & Discharge") {
-                Toggle("Enable Sailing Mode hysteresis", isOn: $coordinator.settings.sailingEnabled)
+            Section(L10n.tr("settings.charging.sailing_section")) {
+                Toggle(L10n.tr("settings.charging.sailing_toggle"), isOn: $coordinator.settings.sailingEnabled)
                     .disabled(!arbitrary)
-                LabeledContent("Sailing Margin") {
+                LabeledContent(L10n.tr("settings.charging.sailing_margin")) {
                     Text("\(coordinator.settings.sailingMarginPercent)%")
                         .monospacedDigit()
                 }
@@ -187,49 +187,51 @@ struct SettingsView: View {
                 )
                 .disabled(!arbitrary || !coordinator.settings.sailingEnabled)
 
-                Toggle("Automatic Discharge above limit", isOn: $coordinator.settings.automaticDischargeEnabled)
+                Toggle(L10n.tr("settings.charging.auto_discharge"), isOn: $coordinator.settings.automaticDischargeEnabled)
                     .disabled(!canDischarge)
-                Toggle("Allow discharge in Clamshell Mode (external display)", isOn: $coordinator.settings.allowDischargeInClamshell)
-                Text("Disabled by default to prevent Thunderbolt dock and external display drops when cutting AC power.")
+                Toggle(L10n.tr("settings.charging.clamshell_discharge"), isOn: $coordinator.settings.allowDischargeInClamshell)
+                Text(L10n.tr("settings.charging.clamshell_note"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
-            Section("Calibration Mode") {
-                LabeledContent("Status") {
-                    Text(coordinator.engineState.calibration.phase.title)
+            Section(L10n.tr("settings.charging.calibration_section")) {
+                LabeledContent(L10n.tr("settings.charging.status")) {
+                    Text(coordinator.engineState.calibration.phase.localizedTitle)
                         .foregroundStyle(coordinator.engineState.calibration.isActive ? MacSignatureStyle.accent : .secondary)
                 }
 
                 if coordinator.engineState.calibration.isActive {
                     ProgressView(value: coordinator.engineState.calibration.progressFraction)
-                    Button("Cancel Calibration", role: .destructive) {
+                    Button(L10n.tr("settings.charging.cancel_calibration"), role: .destructive) {
                         coordinator.cancelCalibration()
                     }
                 } else {
-                    Button("Start 5-Step Calibration Cycle") {
+                    Button(L10n.tr("settings.charging.start_calibration")) {
                         coordinator.startCalibration()
                     }
                     .disabled(!canDischarge || !coordinator.telemetry.externalConnected)
                 }
 
                 Stepper(
-                    "Hold at 100%: \(coordinator.settings.calibrationHoldMinutes) min",
+                    L10n.fmt("settings.charging.hold_minutes", coordinator.settings.calibrationHoldMinutes),
                     value: $coordinator.settings.calibrationHoldMinutes,
                     in: AppSettings.minCalibrationHoldMinutes...AppSettings.maxCalibrationHoldMinutes,
                     step: 5
                 )
 
                 Stepper(
-                    "Reminder interval: \(coordinator.settings.calibrationReminderDays == 0 ? "Off" : "\(coordinator.settings.calibrationReminderDays) days")",
+                    coordinator.settings.calibrationReminderDays == 0
+                        ? L10n.tr("settings.charging.reminder_interval_off")
+                        : L10n.fmt("settings.charging.reminder_interval_days", coordinator.settings.calibrationReminderDays),
                     value: $coordinator.settings.calibrationReminderDays,
                     in: 0...180,
                     step: 15
                 )
 
-                Picker("After macOS Calibration", selection: $coordinator.settings.afterMacOSCalibration) {
+                Picker(L10n.tr("settings.charging.after_macos_cal"), selection: $coordinator.settings.afterMacOSCalibration) {
                     ForEach(AfterMacOSCalibrationAction.allCases) { action in
-                        Text(action.title).tag(action)
+                        Text(action.localizedTitle).tag(action)
                     }
                 }
             }
@@ -241,9 +243,9 @@ struct SettingsView: View {
 
     private var protectionPane: some View {
         Form {
-            Section("Heat Protection & Safety Floor") {
-                Toggle("Pause charging when battery is hot", isOn: $coordinator.settings.heatProtectionEnabled)
-                LabeledContent("Threshold") {
+            Section(L10n.tr("settings.protection.heat_section")) {
+                Toggle(L10n.tr("settings.protection.heat_toggle"), isOn: $coordinator.settings.heatProtectionEnabled)
+                LabeledContent(L10n.tr("settings.protection.threshold")) {
                     Text(String(format: "%.0f°C", coordinator.settings.heatProtectionThresholdC))
                         .monospacedDigit()
                 }
@@ -254,7 +256,7 @@ struct SettingsView: View {
                 )
                 .disabled(!coordinator.settings.heatProtectionEnabled)
 
-                LabeledContent("Discharge Safety Floor") {
+                LabeledContent(L10n.tr("settings.protection.safety_floor")) {
                     Text("\(coordinator.settings.dischargeSafetyFloorPercent)%")
                         .monospacedDigit()
                 }
@@ -268,15 +270,15 @@ struct SettingsView: View {
                 )
             }
 
-            Section("MagSafe 3 LED") {
-                Toggle("Sync LED with charge state", isOn: $coordinator.settings.magSafeLEDSyncEnabled)
+            Section(L10n.tr("settings.protection.magsafe_section")) {
+                Toggle(L10n.tr("settings.protection.magsafe_sync"), isOn: $coordinator.settings.magSafeLEDSyncEnabled)
                     .disabled(!coordinator.capabilities.supportsACLC)
-                Toggle("Turn LED off during sleep", isOn: $coordinator.settings.magSafeLEDOffDuringSleep)
+                Toggle(L10n.tr("settings.protection.magsafe_sleep_off"), isOn: $coordinator.settings.magSafeLEDOffDuringSleep)
                     .disabled(!coordinator.capabilities.supportsACLC)
 
                 HStack(spacing: 8) {
                     ForEach(MagSafeLEDMode.allCases) { mode in
-                        Button(mode.title) {
+                        Button(mode.localizedTitle) {
                             coordinator.setMagSafeLED(mode)
                         }
                         .adaptiveSecondaryButtonStyle()
@@ -286,12 +288,14 @@ struct SettingsView: View {
                 }
             }
 
-            Section("Low Power Mode Automation") {
-                Toggle("Instant Low Power Mode on unplug (pmset)", isOn: $coordinator.settings.autoLowPowerOnUnplug)
+            Section(L10n.tr("settings.protection.lpm_section")) {
+                Toggle(L10n.tr("settings.protection.lpm_unplug"), isOn: $coordinator.settings.autoLowPowerOnUnplug)
                     .disabled(!coordinator.capabilities.isHelperConnected)
 
                 Stepper(
-                    "Enable on battery below: \(coordinator.settings.autoLowPowerBelowBatteryPercent == 0 ? "Off" : "\(coordinator.settings.autoLowPowerBelowBatteryPercent)%")",
+                    coordinator.settings.autoLowPowerBelowBatteryPercent == 0
+                        ? L10n.tr("settings.protection.lpm_below_off")
+                        : L10n.fmt("settings.protection.lpm_below_pct", coordinator.settings.autoLowPowerBelowBatteryPercent),
                     value: Binding(
                         get: { coordinator.settings.autoLowPowerBelowBatteryPercent },
                         set: { newVal in
@@ -308,11 +312,11 @@ struct SettingsView: View {
                 )
                 .disabled(!coordinator.capabilities.isHelperConnected)
 
-                LabeledContent("Current State") {
+                LabeledContent(L10n.tr("settings.protection.current_state")) {
                     HStack(spacing: 8) {
-                        Text(coordinator.telemetry.isLowPowerModeActive ? "Active" : "Off")
+                        Text(coordinator.telemetry.isLowPowerModeActive ? L10n.tr("common.active") : L10n.tr("common.off"))
                             .foregroundStyle(coordinator.telemetry.isLowPowerModeActive ? .orange : .secondary)
-                        Button(coordinator.telemetry.isLowPowerModeActive ? "Turn Off" : "Turn On") {
+                        Button(coordinator.telemetry.isLowPowerModeActive ? L10n.tr("common.turn_off") : L10n.tr("common.turn_on")) {
                             coordinator.toggleLowPowerMode()
                         }
                         .controlSize(.small)
@@ -321,17 +325,17 @@ struct SettingsView: View {
                 }
             }
 
-            Section("Alerts & HUD Banner") {
-                Picker("Delivery Style", selection: $coordinator.settings.alertStyle) {
+            Section(L10n.tr("settings.protection.alerts_section")) {
+                Picker(L10n.tr("settings.protection.delivery_style"), selection: $coordinator.settings.alertStyle) {
                     ForEach(AlertStyle.allCases) { style in
-                        Text(style.title).tag(style)
+                        Text(style.localizedTitle).tag(style)
                     }
                 }
-                Toggle("Alert when charger disconnects", isOn: $coordinator.settings.unplugAlertEnabled)
-                Toggle("Alert when Heat Guard pauses charging", isOn: $coordinator.settings.heatAlertEnabled)
-                Toggle("Alert when adapter is below system load", isOn: $coordinator.settings.insufficientAdapterAlertEnabled)
+                Toggle(L10n.tr("settings.protection.alert_unplug"), isOn: $coordinator.settings.unplugAlertEnabled)
+                Toggle(L10n.tr("settings.protection.alert_heat"), isOn: $coordinator.settings.heatAlertEnabled)
+                Toggle(L10n.tr("settings.protection.alert_adapter"), isOn: $coordinator.settings.insufficientAdapterAlertEnabled)
 
-                Button("Send Test Alert") {
+                Button(L10n.tr("settings.protection.send_test_alert")) {
                     coordinator.alertController.showTestAlert(style: coordinator.settings.alertStyle)
                 }
                 .adaptiveSecondaryButtonStyle()
@@ -346,40 +350,40 @@ struct SettingsView: View {
     private var healthPane: some View {
         let t = coordinator.telemetry
         return Form {
-            Section("Battery Health Summary") {
-                LabeledContent("Raw Capacity Health") {
+            Section(L10n.tr("settings.health.summary_section")) {
+                LabeledContent(L10n.tr("settings.health.raw_health")) {
                     Text(String(format: "%.1f%% (%d / %d mAh)", t.rawHealthPercent, t.rawMaxCapacityMAh, t.designCapacityMAh))
                         .monospacedDigit()
                 }
-                LabeledContent("Nominal Health (macOS-like)") {
+                LabeledContent(L10n.tr("settings.health.nominal_health")) {
                     Text(String(format: "%.1f%%", t.nominalHealthPercent))
                         .monospacedDigit()
                 }
-                LabeledContent("Cycle Count") {
+                LabeledContent(L10n.tr("settings.health.cycle_count")) {
                     Text("\(t.cycleCount) / \(t.designCycleCount)")
                         .monospacedDigit()
                 }
                 if let name = t.deviceName {
-                    LabeledContent("Pack Model") { Text(name) }
+                    LabeledContent(L10n.tr("settings.health.pack_model")) { Text(name) }
                 }
             }
 
-            Section("Daily Health History (Local JSON)") {
+            Section(L10n.tr("settings.health.history_section")) {
                 if coordinator.history.dailyHealth.isEmpty {
-                    Text("No history records collected yet.")
+                    Text(L10n.tr("settings.health.no_history"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else {
                     Chart(coordinator.history.dailyHealth) { record in
                         LineMark(
-                            x: .value("Date", record.timestamp),
-                            y: .value("Health", record.healthPercent)
+                            x: .value(L10n.tr("settings.health.chart_date"), record.timestamp),
+                            y: .value(L10n.tr("settings.health.chart_health"), record.healthPercent)
                         )
                         .foregroundStyle(MacSignatureStyle.accent)
 
                         AreaMark(
-                            x: .value("Date", record.timestamp),
-                            y: .value("Health", record.healthPercent)
+                            x: .value(L10n.tr("settings.health.chart_date"), record.timestamp),
+                            y: .value(L10n.tr("settings.health.chart_health"), record.healthPercent)
                         )
                         .foregroundStyle(MacSignatureStyle.accent.opacity(0.18))
                     }
@@ -388,33 +392,33 @@ struct SettingsView: View {
                 }
 
                 HStack {
-                    Button("Export JSON…") {
+                    Button(L10n.tr("settings.health.export_json")) {
                         exportHistoryJSON()
                     }
                     .adaptiveSecondaryButtonStyle()
                     .controlSize(.small)
 
-                    Button("Clear History", role: .destructive) {
+                    Button(L10n.tr("settings.health.clear_history"), role: .destructive) {
                         coordinator.clearHistory()
                     }
                     .controlSize(.small)
                 }
             }
 
-            Section("3-Cell SMC Thermals") {
+            Section(L10n.tr("settings.health.thermals_section")) {
                 HStack(spacing: 10) {
-                    tempBadge("Cell 1 (TB0T)", t.tempTB0T)
-                    tempBadge("Cell 2 (TB1T)", t.tempTB1T)
-                    tempBadge("Cell 3 (TB2T)", t.tempTB2T)
-                    tempBadge("Spread (Δ)", t.cellTempSpreadC)
+                    tempBadge(L10n.tr("settings.health.cell1"), t.tempTB0T)
+                    tempBadge(L10n.tr("settings.health.cell2"), t.tempTB1T)
+                    tempBadge(L10n.tr("settings.health.cell3"), t.tempTB2T)
+                    tempBadge(L10n.tr("settings.health.spread"), t.cellTempSpreadC)
                 }
             }
 
-            Section("USB-PD Adapter & Power Flow") {
-                LabeledContent("Adapter") {
-                    Text(t.adapterName ?? (t.externalConnected ? "USB-C / MagSafe Power" : "Disconnected"))
+            Section(L10n.tr("settings.health.adapter_section")) {
+                LabeledContent(L10n.tr("settings.health.adapter")) {
+                    Text(t.adapterName ?? (t.externalConnected ? L10n.tr("settings.health.adapter_generic") : L10n.tr("settings.health.disconnected")))
                 }
-                LabeledContent("Rated / Negotiated") {
+                LabeledContent(L10n.tr("settings.health.rated_negotiated")) {
                     if let w = t.adapterWatts, let v = t.adapterVoltageMV, let a = t.adapterCurrentMA {
                         Text(String(format: "%d W (%.1f V / %.2f A)", w, Double(v) / 1000.0, Double(a) / 1000.0))
                             .monospacedDigit()
@@ -424,16 +428,16 @@ struct SettingsView: View {
                         Text("--")
                     }
                 }
-                LabeledContent("System Load (PSTR)") {
+                LabeledContent(L10n.tr("settings.health.system_load")) {
                     Text(t.systemPowerWatts.map { String(format: "%.1f W", $0) } ?? "--")
                         .monospacedDigit()
                 }
             }
 
-            Section("Top Energy Consumers") {
-                Toggle("Include background processes", isOn: $coordinator.settings.includeBackgroundEnergyProcesses)
+            Section(L10n.tr("settings.health.energy_section")) {
+                Toggle(L10n.tr("settings.health.include_background"), isOn: $coordinator.settings.includeBackgroundEnergyProcesses)
                 if coordinator.topEnergyApps.isEmpty {
-                    Text("Sampling active apps…")
+                    Text(L10n.tr("settings.health.sampling_apps"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else {
@@ -444,11 +448,11 @@ struct SettingsView: View {
                             }
                             Text(app.name)
                             Spacer()
-                            Text(String(format: "%.1f%% CPU", app.cpuPercent))
+                            Text(L10n.fmt("settings.health.cpu_percent", app.cpuPercent))
                                 .monospacedDigit()
                                 .foregroundStyle(.secondary)
                             if app.canQuit {
-                                Button("Quit") {
+                                Button(L10n.tr("common.quit")) {
                                     coordinator.quitEnergyApp(pid: app.pid)
                                 }
                                 .controlSize(.mini)
@@ -479,49 +483,49 @@ struct SettingsView: View {
     private var hardwarePane: some View {
         let caps = coordinator.capabilities
         return Form {
-            Section("Detected Backend") {
-                LabeledContent("Active Backend") {
-                    Text(coordinator.activeBackend.displayName)
+            Section(L10n.tr("settings.hardware.backend_section")) {
+                LabeledContent(L10n.tr("settings.hardware.active_backend")) {
+                    Text(coordinator.activeBackend.localizedDisplayName)
                         .fontWeight(.semibold)
                         .foregroundStyle(MacSignatureStyle.accent)
                 }
-                LabeledContent("Privileged Helper") {
-                    Text(caps.isHelperConnected ? "Connected" : "Not Installed")
+                LabeledContent(L10n.tr("settings.hardware.helper")) {
+                    Text(caps.isHelperConnected ? L10n.tr("settings.hardware.connected") : L10n.tr("settings.hardware.not_installed"))
                         .foregroundStyle(caps.isHelperConnected ? .green : .secondary)
                 }
-                LabeledContent("PowerUI Native MCL") {
-                    Text(coordinator.powerUISupported ? "Supported" : "Unavailable")
+                LabeledContent(L10n.tr("settings.hardware.powerui_mcl")) {
+                    Text(coordinator.powerUISupported ? L10n.tr("settings.hardware.supported") : L10n.tr("settings.hardware.unavailable"))
                         .foregroundStyle(coordinator.powerUISupported ? .green : .secondary)
                 }
             }
 
-            Section("SMC Register Matrix") {
-                capabilityRow("CHTE (Tahoe Charge Control)", available: caps.supportsCHTE)
-                capabilityRow("CH0B (Sequoia Charge Inhibit)", available: caps.supportsCH0B)
-                capabilityRow("CH0C (Sequoia Charge Cutoff)", available: caps.supportsCH0C)
-                capabilityRow("CHIE (AC Adapter Control / Discharge)", available: caps.supportsCHIE)
-                capabilityRow("ACLC (MagSafe 3 LED)", available: caps.supportsACLC)
+            Section(L10n.tr("settings.hardware.smc_section")) {
+                capabilityRow(L10n.tr("settings.hardware.key_chte"), available: caps.supportsCHTE)
+                capabilityRow(L10n.tr("settings.hardware.key_ch0b"), available: caps.supportsCH0B)
+                capabilityRow(L10n.tr("settings.hardware.key_ch0c"), available: caps.supportsCH0C)
+                capabilityRow(L10n.tr("settings.hardware.key_chie"), available: caps.supportsCHIE)
+                capabilityRow(L10n.tr("settings.hardware.key_aclc"), available: caps.supportsACLC)
             }
 
             if coordinator.activeBackend == .nativePowerUIAndAdapter {
-                Section("Gated Firmware Compatibility") {
-                    Toggle("Enable Adapter Mode for sub-80% limits (CHIE)", isOn: $coordinator.settings.allowAdapterModeOnGatedFirmware)
-                    Text("Direct SMC charge keys are firmware-gated on this macOS version. Enabling Adapter Mode uses watchdog-protected CHIE cycling while awake.")
+                Section(L10n.tr("settings.hardware.gated_section")) {
+                    Toggle(L10n.tr("settings.hardware.adapter_mode_toggle"), isOn: $coordinator.settings.allowAdapterModeOnGatedFirmware)
+                    Text(L10n.tr("settings.hardware.adapter_mode_note"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
 
-            Section("Helper Management") {
+            Section(L10n.tr("settings.hardware.management_section")) {
                 HStack(spacing: 10) {
-                    Button(caps.isHelperConnected ? "Reinstall Helper…" : "Install Helper…") {
+                    Button(caps.isHelperConnected ? L10n.tr("settings.hardware.reinstall_helper") : L10n.tr("settings.hardware.install_helper")) {
                         coordinator.installPrivilegedHelper()
                     }
                     .adaptivePrimaryButtonStyle()
                     .disabled(coordinator.isInstallingHelper)
 
                     if caps.isHelperConnected {
-                        Button("Uninstall Helper…", role: .destructive) {
+                        Button(L10n.tr("settings.hardware.uninstall_helper"), role: .destructive) {
                             coordinator.uninstallPrivilegedHelper()
                         }
                         .disabled(coordinator.isInstallingHelper)
@@ -535,11 +539,11 @@ struct SettingsView: View {
                 }
             }
 
-            Section("Emergency Recovery") {
-                Button("Emergency SMC Reset", role: .destructive) {
+            Section(L10n.tr("settings.hardware.emergency_section")) {
+                Button(L10n.tr("settings.hardware.emergency_reset"), role: .destructive) {
                     coordinator.performEmergencySMCReset()
                 }
-                Text("CLI fallback: `sudo \(HelperCommand.installedHelperPath) reset`")
+                Text(LocalizedStringKey(L10n.fmt("settings.hardware.cli_fallback", HelperCommand.installedHelperPath)))
                     .font(.caption2.monospaced())
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
@@ -559,40 +563,40 @@ struct SettingsView: View {
 
     private var updatesPane: some View {
         Form {
-            Section("Version & Updates") {
-                LabeledContent("Current Version") {
+            Section(L10n.tr("settings.updates.section")) {
+                LabeledContent(L10n.tr("settings.updates.current_version")) {
                     Text("v\(updateChecker.currentVersionString)")
                         .monospacedDigit()
                 }
-                Toggle("Check for updates weekly (off by default)", isOn: $coordinator.settings.automaticUpdateChecksEnabled)
+                Toggle(L10n.tr("settings.updates.weekly_toggle"), isOn: $coordinator.settings.automaticUpdateChecksEnabled)
                 HStack(spacing: 10) {
-                    Button("Check for Updates…") {
+                    Button(L10n.tr("settings.updates.check_button")) {
                         updateChecker.checkForUpdates()
                     }
                     .disabled(updateChecker.state == .checking)
 
-                    Link("GitHub Releases", destination: GitHubUpdateChecker.releasesPageURL)
+                    Link(L10n.tr("settings.updates.github_releases"), destination: GitHubUpdateChecker.releasesPageURL)
                         .font(.callout)
                 }
 
                 switch updateChecker.state {
                 case .idle: EmptyView()
-                case .checking: Text("Checking GitHub releases…").font(.caption).foregroundStyle(.secondary)
-                case .upToDate(let v): Text("You are running the latest version (v\(v)).").font(.caption).foregroundStyle(.green)
+                case .checking: Text(L10n.tr("settings.updates.checking")).font(.caption).foregroundStyle(.secondary)
+                case .upToDate(let v): Text(L10n.fmt("settings.updates.up_to_date", v)).font(.caption).foregroundStyle(.green)
                 case .updateAvailable(let latest, let url):
                     HStack {
-                        Text("v\(latest) is available.").font(.caption).foregroundStyle(MacSignatureStyle.accent)
-                        Button("Open Release") { NSWorkspace.shared.open(url) }.controlSize(.small)
+                        Text(L10n.fmt("settings.updates.available", latest)).font(.caption).foregroundStyle(MacSignatureStyle.accent)
+                        Button(L10n.tr("settings.updates.open_release")) { NSWorkspace.shared.open(url) }.controlSize(.small)
                     }
                 case .failed(let msg): Text(msg).font(.caption).foregroundStyle(.orange)
                 }
             }
 
-            Section("Privacy Guarantee") {
-                Text("MacChargePilot collects zero telemetry, analytics, or crash reports. Battery history stays strictly on disk at ~/Library/Application Support/MacChargePilot/history.json.")
+            Section(L10n.tr("settings.updates.privacy_section")) {
+                Text(L10n.tr("settings.updates.privacy_body"))
                     .font(.callout)
                     .foregroundStyle(.secondary)
-                Text("Update checks use a rate-limit-free HEAD request to github.com/ygercan/MacChargePilot/releases/latest only when triggered manually or opted in.")
+                Text(L10n.tr("settings.updates.privacy_network"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

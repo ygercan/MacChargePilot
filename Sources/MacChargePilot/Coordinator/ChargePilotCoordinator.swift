@@ -289,8 +289,8 @@ final class ChargePilotCoordinator: ObservableObject {
             isApplyingInternalSetting = false
             alertController.post(
                 key: "calibration-done",
-                title: "Battery Calibration Complete",
-                message: "Your MacBook is back at \(settings.chargeLimitPercent)% on AC power.",
+                title: L10n.tr("alert.cal_done.title"),
+                message: L10n.fmt("alert.cal_done.body", settings.chargeLimitPercent),
                 severity: .info,
                 style: settings.alertStyle,
                 cooldownSeconds: 60
@@ -399,8 +399,8 @@ final class ChargePilotCoordinator: ObservableObject {
         if let prevExternal, prevExternal && !snapshot.externalConnected && settings.unplugAlertEnabled {
             alertController.post(
                 key: "power-unplugged",
-                title: "Power Adapter Disconnected",
-                message: "Now running on battery (\(snapshot.macOSPercent)%).",
+                title: L10n.tr("alert.unplug.title"),
+                message: L10n.fmt("alert.unplug.body", snapshot.macOSPercent),
                 severity: .warning,
                 style: style,
                 cooldownSeconds: 15
@@ -416,8 +416,8 @@ final class ChargePilotCoordinator: ObservableObject {
                     triggeredLowBatteryThresholds.insert(threshold)
                     alertController.post(
                         key: "low-battery-\(threshold)",
-                        title: "Battery at \(pct)%",
-                        message: "Plug in soon to keep your workflow uninterrupted.",
+                        title: L10n.fmt("alert.low_battery.title", pct),
+                        message: L10n.tr("alert.low_battery.body"),
                         severity: threshold <= 10 ? .critical : .warning,
                         style: style,
                         cooldownSeconds: 600
@@ -428,11 +428,11 @@ final class ChargePilotCoordinator: ObservableObject {
         }
 
         if settings.heatAlertEnabled && directive.mode == .heatProtection && previousMode != .heatProtection {
-            let tempText = snapshot.averageTempC.map { String(format: "%.1f°C", $0) } ?? "elevated temperature"
+            let tempText = snapshot.averageTempC.map { String(format: "%.1f°C", $0) } ?? L10n.tr("alert.heat.elevated_temp")
             alertController.post(
                 key: "heat-guard",
-                title: "Heat Guard Paused Charging",
-                message: "Battery reached \(tempText). Charging will resume automatically after cooling.",
+                title: L10n.tr("alert.heat.title"),
+                message: L10n.fmt("alert.heat.body", tempText),
                 severity: .warning,
                 style: style,
                 cooldownSeconds: 300
@@ -442,8 +442,8 @@ final class ChargePilotCoordinator: ObservableObject {
         if settings.insufficientAdapterAlertEnabled && snapshot.isAdapterInsufficient {
             alertController.post(
                 key: "adapter-insufficient",
-                title: "Adapter Below System Load",
-                message: String(format: "Battery draining at %.1f W while plugged in.", abs(snapshot.batteryPowerWatts)),
+                title: L10n.tr("alert.adapter.title"),
+                message: L10n.fmt("alert.adapter.body", abs(snapshot.batteryPowerWatts)),
                 severity: .warning,
                 style: style,
                 cooldownSeconds: 600
@@ -456,8 +456,8 @@ final class ChargePilotCoordinator: ObservableObject {
         ) && !engineState.calibration.isActive {
             alertController.post(
                 key: "calibration-reminder",
-                title: "Calibration Recommended",
-                message: "Over \(settings.calibrationReminderDays) days since last full calibration cycle.",
+                title: L10n.tr("alert.cal_reminder.title"),
+                message: L10n.fmt("alert.cal_reminder.body", settings.calibrationReminderDays),
                 severity: .info,
                 style: style,
                 cooldownSeconds: 86_400
@@ -573,8 +573,8 @@ final class ChargePilotCoordinator: ObservableObject {
         Task {
             let ok = await helperClient.resetSMC()
             helperActionMessage = ok
-                ? "All whitelisted SMC registers restored to safe defaults."
-                : "Emergency reset requires the privileged helper daemon."
+                ? L10n.tr("helper.reset_ok")
+                : L10n.tr("helper.reset_needs_helper")
             await refreshNow(forceProbeHelper: true)
         }
     }
@@ -582,12 +582,12 @@ final class ChargePilotCoordinator: ObservableObject {
     func installPrivilegedHelper() {
         guard !isInstallingHelper else { return }
         isInstallingHelper = true
-        helperActionMessage = "Waiting for administrator authorization…"
+        helperActionMessage = L10n.tr("helper.waiting_auth")
 
         Task {
             let (ok, message) = await helperClient.installHelperWithAdminAuth()
             isInstallingHelper = false
-            helperActionMessage = ok ? "Privileged helper installed and connected." : message
+            helperActionMessage = ok ? L10n.tr("helper.installed") : message
             lastAppliedHardwareAction = nil
             await refreshNow(forceProbeHelper: true)
             if capabilities.isHelperConnected && settings.autoLowPowerOnUnplug {
@@ -599,12 +599,12 @@ final class ChargePilotCoordinator: ObservableObject {
     func uninstallPrivilegedHelper() {
         guard !isInstallingHelper else { return }
         isInstallingHelper = true
-        helperActionMessage = "Restoring SMC defaults and removing helper…"
+        helperActionMessage = L10n.tr("helper.uninstalling")
 
         Task {
             let (ok, message) = await helperClient.uninstallHelperWithAdminAuth()
             isInstallingHelper = false
-            helperActionMessage = ok ? "Helper removed and SMC defaults restored." : message
+            helperActionMessage = ok ? L10n.tr("helper.removed") : message
             capabilities = .disconnected
             lastAppliedHardwareAction = nil
             lastAppliedLED = nil

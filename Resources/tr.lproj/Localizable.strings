@@ -1,0 +1,343 @@
+/* Türkçe yerelleştirme (MacChargePilot) */
+
+/* Uygulama ve Pencere Başlıkları */
+"app.name" = "MacChargePilot";
+"window.settings.title" = "MacChargePilot Ayarları";
+"window.onboarding.title" = "MacChargePilot'a Hoş Geldiniz";
+
+/* Şarj Modları */
+"mode.on_battery" = "Pilde";
+"mode.charging" = "Şarj Oluyor";
+"mode.ac_bypass" = "AC Bypass";
+"mode.sailing" = "Yelken Modu";
+"mode.top_up" = "%100 Doldur";
+"mode.discharging" = "Deşarj Oluyor";
+"mode.heat_guard" = "Isı Koruması";
+"mode.calibrating" = "Kalibre Ediliyor";
+"mode.macos_calibrating" = "macOS Kalibrasyonu";
+
+/* Durum Özetleri */
+"status.initializing" = "Başlatılıyor…";
+"status.running_on_battery" = "Pil gücüyle çalışıyor";
+"status.calibration_paused_cooling" = "Kalibrasyon duraklatıldı: pil soğutuluyor";
+"status.calibration_paused_clamshell" = "Kalibrasyon duraklatıldı: güvenli deşarj için kapağı açın";
+"status.calibration_balancing" = "Kalibrasyon %100 seviyesinde dengeleniyor";
+"status.calibration_completed" = "Kalibrasyon tamamlandı • %%%d seviyesinde tutuluyor";
+"status.calibration_cancelled" = "Kalibrasyon iptal edildi: %@";
+"status.heat_guard_with_temp" = "Isı Koruması aktif (%.1f°C ≥ %.0f°C)";
+"status.heat_guard" = "Isı Koruması aktif (≥ %.0f°C)";
+"status.charging_limit_paused" = "%100'e şarj oluyor (limit duraklatıldı)";
+"status.ac_power_full" = "Adaptör bağlı (tam dolu)";
+"status.telemetry_only" = "Yalnızca izleme • yardımcı servisi kurun veya macOS 26.4+ kullanın";
+"status.top_up_active" = "Tek seferlik %100 doldurma aktif";
+"status.macos_calibrating" = "macOS kalibrasyon için geçici olarak %100'e şarj ediyor";
+"status.native_limit_off" = "Yerel limit kapalı (%100'e şarj oluyor)";
+"status.native_limit_holding" = "Yerel limit %%%d • adaptörden besleniyor";
+"status.native_limit_charging" = "Yerel limit %%%d aktif";
+"status.reached_target_ac" = "%%%d seviyesine ulaşıldı • adaptöre geçildi";
+"status.discharge_blocked_clamshell" = "Deşarj engellendi: harici ekran bağlı ve kapak kapalı";
+"status.discharging" = "%%%d seviyesine deşarj ediliyor (taban %%%d)";
+"status.limit_reached_bypass" = "%%%d sınırına ulaşıldı • AC Bypass";
+"status.sailing_paused" = "Yelken Modu (%%%d–%%%d) • şarj duraklatıldı";
+"status.charging_toward_limit" = "%%%d hedefine şarj oluyor";
+
+/* Kalibrasyon Aşamaları ve Nedenleri */
+"calibration.phase.idle" = "Beklemede";
+"calibration.phase.charging_initial" = "%100'e şarj ediliyor (1/5)";
+"calibration.phase.discharging_floor" = "Taban seviyeye deşarj ediliyor (2/5)";
+"calibration.phase.recharging_full" = "Tekrar %100'e şarj ediliyor (3/5)";
+"calibration.phase.holding_full" = "%100'de dengeleniyor (4/5)";
+"calibration.phase.discharging_target" = "Hedef limite dönülüyor (5/5)";
+"calibration.phase.completed" = "Kalibrasyon Tamamlandı";
+"calibration.phase.cancelled" = "İptal edildi: %@";
+"calibration.reason.adapter_disconnected" = "Güç adaptörü çıkarıldı";
+"calibration.reason.user_cancelled" = "Kullanıcı tarafından iptal edildi";
+
+/* Menü Çubuğu Görünüm Modları */
+"menubar_mode.contextual" = "Bağlama Duyarlı (% + Süre / W)";
+"menubar_mode.icon_only" = "Yalnızca Simge";
+"menubar_mode.percentage" = "Yüzde (%)";
+"menubar_mode.percentage_watts" = "Yüzde ve Watt";
+"menubar_mode.percentage_time" = "Yüzde ve Kalan Süre";
+"menubar_mode.percentage_temp" = "Yüzde ve Sıcaklık";
+
+/* Uyku Davranışı */
+"sleep.keep_limit.title" = "Şarj Limitini Koru";
+"sleep.keep_limit.summary" = "Uyku sırasında mevcut SMC şarj engelleme durumunu korur.";
+"sleep.restore_normal.title" = "Normal Şarja İzin Ver";
+"sleep.restore_normal.summary" = "Uykuya geçmeden hemen önce SMC şarj kısıtlamasını geçici olarak kaldırır.";
+"sleep.disable_sleep.title" = "Limite Kadar Uykuyu Engelle";
+"sleep.disable_sleep.summary" = "Belirlenen şarj limitine ulaşılana kadar Mac'i uyanık tutar.";
+
+/* macOS Kalibrasyonu Sonrası */
+"after_macos_cal.discharge" = "Limite Kadar Deşarj Et";
+"after_macos_cal.continue" = "Tam Kalibrasyonu Sürdür";
+"after_macos_cal.hold" = "%100'de Tut (AC Bypass)";
+
+/* Uyarı Stilleri */
+"alert_style.hud" = "Yüzen HUD Bildirimi";
+"alert_style.notification" = "macOS Bildirimleri";
+"alert_style.both" = "HUD ve macOS Bildirimleri";
+"alert_style.off" = "Kapalı";
+
+/* MagSafe LED */
+"led.auto" = "Otomatik";
+"led.green" = "Yeşil";
+"led.orange" = "Turuncu";
+"led.off" = "Kapalı";
+
+/* Arka Uçlar */
+"backend.smc_direct" = "Doğrudan SMC";
+"backend.native_adapter" = "Yerel + Adaptör Modu";
+"backend.native_powerui" = "Yerel PowerUI";
+"backend.read_only" = "Yalnızca İzleme";
+"backend_short.smc" = "SMC";
+"backend_short.hybrid" = "Hibrit";
+"backend_short.native" = "Yerel";
+"backend_short.monitor" = "İzleme";
+
+/* Genel Eylemler */
+"common.cancel" = "İptal";
+"common.quit" = "Çıkış";
+"common.dismiss" = "Kapat";
+"common.done" = "Bitti";
+"common.off" = "Kapalı";
+"common.active" = "Aktif";
+"common.turn_on" = "Aç";
+"common.turn_off" = "Kapat";
+
+/* Menü Çubuğu Popover */
+"popover.adapter_insufficient" = "Adaptör sistem yükünün altında — pil tüketiliyor.";
+"popover.charge_limit" = "Şarj Limiti";
+"popover.paused" = "Duraklatıldı";
+"popover.limit_accessibility" = "Şarj limiti yüzdesi";
+"popover.unlock_helper" = "%20–100, Yelken Modu ve Kalibrasyonu Aç…";
+"popover.top_up" = "%100 Doldur";
+"popover.discharge" = "Deşarj";
+"popover.pause" = "Duraklat";
+"popover.resume" = "Sürdür";
+"popover.metric.temp" = "Sıcaklık";
+"popover.metric.health" = "Sağlık";
+"popover.metric.cycles" = "Döngü";
+"popover.metric.voltage" = "Voltaj";
+"popover.top_energy_apps" = "En Çok Pil Harcayanlar";
+"popover.details" = "Detaylar";
+"popover.time_hm" = "%d sa %d dk";
+"popover.time_m" = "%d dk";
+"popover.adapter_watts" = "%dW AC";
+"popover.ac_power" = "AC Güç";
+"popover.battery" = "Pil";
+"popover.adapter_in" = "%.0fW Giriş";
+"popover.adapter_pd" = "%dW PD";
+"popover.ac_short" = "AC";
+"popover.sys_watts" = "%.0fW Sis.";
+"popover.sys_short" = "Sis.";
+"popover.update.checking" = "Güncellemeler kontrol ediliyor…";
+"popover.update.up_to_date" = "Güncel (v%@)";
+"popover.update.available" = "v%@ mevcut";
+"popover.update.download" = "İndir";
+"popover.update.releases" = "Sürümler";
+"popover.footer.settings" = "Ayarlar…";
+"popover.footer.check_updates" = "Güncelleme Kontrol";
+"popover.accessibility_label" = "MacChargePilot %%%d %@";
+
+/* İlk Açılış (Onboarding) */
+"onboarding.subtitle" = "Apple Silicon pilinizi nasıl korumak istediğinizi seçin.";
+"onboarding.native.title" = "Yerel Mod";
+"onboarding.native.badge" = "Root Gerektirmez";
+"onboarding.native.b1" = "macOS 26.4+ yerleşik PowerUI (%80–100)";
+"onboarding.native.b2" = "Canlı watt, 3 hücre sıcaklığı ve USB-PD analizi";
+"onboarding.native.b3" = "Yerel sağlık geçmişi ve Swift Charts grafikleri";
+"onboarding.native.b4" = "Özel pil ve fiş çıkma uyarıları";
+"onboarding.full.title" = "Tam SMC Modu";
+"onboarding.full.badge" = "İsteğe Bağlı Servis";
+"onboarding.full.b1" = "%20–100 özel limit ve gerçek AC Bypass";
+"onboarding.full.b2" = "Yelken Modu ve Isı Koruması";
+"onboarding.full.b3" = "Zorunlu Deşarj ve 5 aşamalı Kalibrasyon";
+"onboarding.full.b4" = "MagSafe 3 LED ve anlık Düşük Güç Modu";
+"onboarding.status.helper_connected" = "Servis bağlı • Aktif motor: %@";
+"onboarding.status.native_supported" = "Algılandı: Bu Mac'te yerel PowerUI Şarj Limiti destekleniyor.";
+"onboarding.status.telemetry_ready" = "Algılandı: İzleme hazır. Şarj kontrolü için yardımcı servisi kurun.";
+"onboarding.launch_at_login" = "Oturum açılışında başlat (varsayılan kapalı)";
+"onboarding.privacy_note" = "Sıfır telemetri. Ayarlar'dan haftalık kontrolü açmadığınız sürece arka planda ağ trafiği yoktur.";
+"onboarding.continue_native" = "Yerel Modda Devam Et";
+"onboarding.install_helper" = "Yardımcı Servisi Kur…";
+"onboarding.installing" = "Kuruluyor…";
+
+/* Ayarlar Bölümleri */
+"settings.section.general" = "Genel";
+"settings.section.charging" = "Şarj ve Kalibrasyon";
+"settings.section.protection" = "Koruma ve Otomasyon";
+"settings.section.health" = "Sağlık ve Geçmiş";
+"settings.section.hardware" = "Servis ve Donanım";
+"settings.section.updates" = "Güncellemeler ve Gizlilik";
+
+/* Ayarlar: Genel */
+"settings.general.core" = "Temel";
+"settings.general.enable_limiting" = "Şarj sınırlamayı etkinleştir";
+"settings.general.launch_at_login" = "Oturum açılışında başlat";
+"settings.general.use_hardware_pct" = "Ham donanım pil yüzdesini kullan";
+"settings.general.menubar" = "Menü Çubuğu Görünümü";
+"settings.general.display_format" = "Görünüm Biçimi";
+"settings.general.sleep" = "Uyku Davranışı";
+"settings.general.when_sleeps" = "Mac uyuduğunda";
+"settings.general.shortcuts" = "Global Kısayollar (en az 2 değiştirici tuş)";
+"settings.general.top_up_shortcut_toggle" = "%100 Doldur kısayolu";
+"settings.general.top_up_shortcut_label" = "%100 Doldur Kısayolu";
+"settings.general.lpm_shortcut_toggle" = "Düşük Güç Modu kısayolu";
+"settings.general.lpm_shortcut_label" = "Düşük Güç Kısayolu";
+
+/* Ayarlar: Şarj ve Kalibrasyon */
+"settings.charging.limit_section" = "Şarj Limiti";
+"settings.charging.target_limit" = "Hedef Limit";
+"settings.charging.native_limit" = "Yerel Şarj Limiti";
+"settings.charging.native_off_option" = "%100 (Kapalı)";
+"settings.charging.sub80_note" = "%80 altı limitler, Yelken Modu ve Deşarj için isteğe bağlı Yardımcı Servis gerekir.";
+"settings.charging.sailing_section" = "Yelken Modu ve Deşarj";
+"settings.charging.sailing_toggle" = "Yelken Modu histerezisini etkinleştir";
+"settings.charging.sailing_margin" = "Yelken Marjı";
+"settings.charging.auto_discharge" = "Limit üzerinde otomatik deşarj";
+"settings.charging.clamshell_discharge" = "Kapak kapalı modda deşarja izin ver (harici ekran)";
+"settings.charging.clamshell_note" = "Adaptör kesildiğinde Thunderbolt dock ve harici ekran kopmalarını önlemek için varsayılan kapalıdır.";
+"settings.charging.calibration_section" = "Kalibrasyon Modu";
+"settings.charging.status" = "Durum";
+"settings.charging.cancel_calibration" = "Kalibrasyonu İptal Et";
+"settings.charging.start_calibration" = "5 Aşamalı Kalibrasyon Döngüsünü Başlat";
+"settings.charging.hold_minutes" = "%100'de bekleme: %d dk";
+"settings.charging.reminder_interval_off" = "Hatırlatma aralığı: Kapalı";
+"settings.charging.reminder_interval_days" = "Hatırlatma aralığı: %d gün";
+"settings.charging.after_macos_cal" = "macOS Kalibrasyonu Sonrası";
+
+/* Ayarlar: Koruma ve Otomasyon */
+"settings.protection.heat_section" = "Isı Koruması ve Güvenlik Tabanı";
+"settings.protection.heat_toggle" = "Pil ısındığında şarjı duraklat";
+"settings.protection.threshold" = "Eşik Sıcaklık";
+"settings.protection.safety_floor" = "Deşarj Güvenlik Tabanı";
+"settings.protection.magsafe_section" = "MagSafe 3 LED";
+"settings.protection.magsafe_sync" = "LED rengini şarj durumuyla eşitle";
+"settings.protection.magsafe_sleep_off" = "Uykuda LED ışığını kapat";
+"settings.protection.lpm_section" = "Düşük Güç Modu Otomasyonu";
+"settings.protection.lpm_unplug" = "Fiş çekildiğinde anında Düşük Güç Modu (pmset)";
+"settings.protection.lpm_below_off" = "Pilde şu yüzdenin altında aç: Kapalı";
+"settings.protection.lpm_below_pct" = "Pilde şu yüzdenin altında aç: %%%d";
+"settings.protection.current_state" = "Mevcut Durum";
+"settings.protection.alerts_section" = "Uyarılar ve HUD Bildirimi";
+"settings.protection.delivery_style" = "Bildirim Stili";
+"settings.protection.alert_unplug" = "Adaptör çıktığında uyar";
+"settings.protection.alert_heat" = "Isı Koruması şarjı duraklattığında uyar";
+"settings.protection.alert_adapter" = "Adaptör sistem yükünün altına düştüğünde uyar";
+"settings.protection.send_test_alert" = "Test Uyarısı Gönder";
+
+/* Ayarlar: Sağlık ve Geçmiş */
+"settings.health.summary_section" = "Pil Sağlığı Özeti";
+"settings.health.raw_health" = "Ham Kapasite Sağlığı";
+"settings.health.nominal_health" = "Nominal Sağlık (macOS benzeri)";
+"settings.health.cycle_count" = "Döngü Sayısı";
+"settings.health.pack_model" = "Batarya Modeli";
+"settings.health.history_section" = "Günlük Sağlık Geçmişi (Yerel JSON)";
+"settings.health.no_history" = "Henüz sağlık geçmişi kaydı yok.";
+"settings.health.chart_date" = "Tarih";
+"settings.health.chart_health" = "Sağlık";
+"settings.health.export_json" = "JSON Dışa Aktar…";
+"settings.health.clear_history" = "Geçmişi Temizle";
+"settings.health.thermals_section" = "3 Hücreli SMC Sıcaklıkları";
+"settings.health.cell1" = "Hücre 1 (TB0T)";
+"settings.health.cell2" = "Hücre 2 (TB1T)";
+"settings.health.cell3" = "Hücre 3 (TB2T)";
+"settings.health.spread" = "Fark (Δ)";
+"settings.health.adapter_section" = "USB-PD Adaptör ve Güç Akışı";
+"settings.health.adapter" = "Adaptör";
+"settings.health.adapter_generic" = "USB-C / MagSafe Güç";
+"settings.health.disconnected" = "Bağlı Değil";
+"settings.health.rated_negotiated" = "Anma / Müzakere Edilen";
+"settings.health.system_load" = "Sistem Yükü (PSTR)";
+"settings.health.energy_section" = "En Çok Pil Harcayan Uygulamalar";
+"settings.health.include_background" = "Arka plan işlemlerini dahil et";
+"settings.health.sampling_apps" = "Aktif uygulamalar örnekleniyor…";
+"settings.health.cpu_percent" = "%%%.1f CPU";
+
+/* Ayarlar: Servis ve Donanım */
+"settings.hardware.backend_section" = "Algılanan Motor";
+"settings.hardware.active_backend" = "Aktif Motor";
+"settings.hardware.helper" = "Yardımcı Servis";
+"settings.hardware.connected" = "Bağlı";
+"settings.hardware.not_installed" = "Kurulu Değil";
+"settings.hardware.powerui_mcl" = "PowerUI Yerel MCL";
+"settings.hardware.supported" = "Destekleniyor";
+"settings.hardware.unavailable" = "Kullanılamıyor";
+"settings.hardware.smc_section" = "SMC Kayıt Matrisi";
+"settings.hardware.key_chte" = "CHTE (Tahoe Şarj Kontrolü)";
+"settings.hardware.key_ch0b" = "CH0B (Sequoia Şarj Engelleme)";
+"settings.hardware.key_ch0c" = "CH0C (Sequoia Şarj Kesme)";
+"settings.hardware.key_chie" = "CHIE (Adaptör Kontrolü / Deşarj)";
+"settings.hardware.key_aclc" = "ACLC (MagSafe 3 LED)";
+"settings.hardware.gated_section" = "Kısıtlı Firmware Uyumluluğu";
+"settings.hardware.adapter_mode_toggle" = "%80 altı limitler için Adaptör Modunu aç (CHIE)";
+"settings.hardware.adapter_mode_note" = "Bu macOS sürümünde doğrudan SMC şarj anahtarları firmware tarafından kısıtlanmıştır. Adaptör Modu uyanıkken watchdog korumalı CHIE döngüsü kullanır.";
+"settings.hardware.management_section" = "Servis Yönetimi";
+"settings.hardware.reinstall_helper" = "Servisi Yeniden Kur…";
+"settings.hardware.install_helper" = "Servisi Kur…";
+"settings.hardware.uninstall_helper" = "Servisi Kaldır…";
+"settings.hardware.emergency_section" = "Acil Kurtarma";
+"settings.hardware.emergency_reset" = "Acil SMC Sıfırlama";
+"settings.hardware.cli_fallback" = "Terminal yedeği: `sudo %@ reset`";
+
+/* Ayarlar: Güncellemeler ve Gizlilik */
+"settings.updates.section" = "Sürüm ve Güncellemeler";
+"settings.updates.current_version" = "Mevcut Sürüm";
+"settings.updates.weekly_toggle" = "Haftalık güncelleme kontrolü (varsayılan kapalı)";
+"settings.updates.check_button" = "Güncellemeleri Kontrol Et…";
+"settings.updates.github_releases" = "GitHub Sürümleri";
+"settings.updates.checking" = "GitHub sürümleri kontrol ediliyor…";
+"settings.updates.up_to_date" = "En güncel sürümü kullanıyorsunuz (v%@).";
+"settings.updates.available" = "v%@ sürümü mevcut.";
+"settings.updates.open_release" = "Sürümü Aç";
+"settings.updates.privacy_section" = "Gizlilik Garantisi";
+"settings.updates.privacy_body" = "MacChargePilot hiçbir telemetri, analitik veya çökme raporu toplamaz. Pil geçmişi yalnızca diskinizdeki ~/Library/Application Support/MacChargePilot/history.json dosyasında tutulur.";
+"settings.updates.privacy_network" = "Güncelleme kontrolleri yalnızca elle tetiklendiğinde veya siz izin verdiğinizde github.com/ygercan/MacChargePilot/releases/latest adresine hız sınırsız HEAD isteği gönderir.";
+
+/* Kısayol Kaydedici */
+"shortcut.press" = "Kısayola basın…";
+"shortcut.hint_modifiers" = "2+ değiştirici tuş + ana tuş kullanın";
+"shortcut.accessibility" = "Global klavye kısayolu kaydet";
+
+/* Uyarılar ve Koordinatör Mesajları */
+"alert.dismiss_accessibility" = "Uyarıyı kapat";
+"alert.test.title" = "MacChargePilot Uyarı Testi";
+"alert.test.body" = "Yüzen HUD uyarıları aktif ve Hareketi/Saydamlığı Azalt ayarlarına saygı duyar.";
+"alert.cal_done.title" = "Pil Kalibrasyonu Tamamlandı";
+"alert.cal_done.body" = "MacBook'unuz adaptör gücünde %%%d seviyesine döndü.";
+"alert.unplug.title" = "Güç Adaptörü Çıkarıldı";
+"alert.unplug.body" = "Pil gücüne geçildi (%%%d).";
+"alert.low_battery.title" = "Pil %%%d Seviyesinde";
+"alert.low_battery.body" = "Çalışmanızın kesilmemesi için yakında şarja takın.";
+"alert.heat.title" = "Isı Koruması Şarjı Duraklattı";
+"alert.heat.body" = "Pil sıcaklığı %@ seviyesine ulaştı. Soğuyunca şarj otomatik devam edecek.";
+"alert.heat.elevated_temp" = "yüksek sıcaklık";
+"alert.adapter.title" = "Adaptör Sistem Yükünün Altında";
+"alert.adapter.body" = "Adaptör bağlıyken pil %.1f W hızla tüketiliyor.";
+"alert.cal_reminder.title" = "Kalibrasyon Önerilir";
+"alert.cal_reminder.body" = "Son tam kalibrasyon döngüsünden bu yana %d günden fazla geçti.";
+
+/* Yardımcı Servis Durum Mesajları */
+"helper.reset_ok" = "İzin verilen tüm SMC kayıtları güvenli varsayılanlara sıfırlandı.";
+"helper.reset_needs_helper" = "Acil sıfırlama için Yardımcı Servis kurulu olmalıdır.";
+"helper.waiting_auth" = "Yönetici izni bekleniyor…";
+"helper.installed" = "Yardımcı Servis kuruldu ve bağlandı.";
+"helper.uninstalling" = "SMC varsayılanları geri yükleniyor ve servis kaldırılıyor…";
+"helper.removed" = "Servis kaldırıldı ve SMC varsayılanları geri yüklendi.";
+
+/* Sistem Servisi Mesajları */
+"update.err.unexpected" = "Beklenmeyen ağ yanıtı.";
+"update.err.rate_limited" = "GitHub hız sınırına takıldı.";
+"update.err.http_status" = "GitHub %d durum kodunu döndürdü.";
+"update.err.no_latest" = "Son sürüm belirlenemedi.";
+"update.err.parse_version" = "Sürüm numarası çözümlenemedi.";
+"update.err.network" = "Güncellemeler kontrol edilemedi.";
+"launch_login.err.applications" = "Oturum açılışında başlatmak için MacChargePilot /Applications klasöründen çalıştırılmalıdır.";
+"powerui.unavailable" = "Bu Mac'te yerel PowerUI Şarj Limiti kullanılamıyor.";
+"powerui.missing_selectors" = "Gerekli PowerUI şarj limiti metodları bulunamadı.";
+"powerui.disabled_ok" = "Yerel şarj limiti kapatıldı (%100).";
+"powerui.disable_failed" = "Yerel şarj limiti kapatılamadı.";
+"powerui.set_ok" = "Yerel şarj limiti %%%d olarak ayarlandı.";
+"powerui.set_failed" = "Yerel şarj limiti uygulanamadı.";
