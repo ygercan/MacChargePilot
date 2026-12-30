@@ -17,7 +17,7 @@ final class AppWindowController {
         let contentView = SettingsView(coordinator: coordinator, initialSection: initialSection)
         let hostingController = NSHostingController(rootView: contentView)
         let window = NSWindow(contentViewController: hostingController)
-        window.title = "MacChargePilot Settings"
+        window.title = L10n.tr("window.settings.title")
         window.styleMask = [.titled, .closable, .miniaturizable]
         window.toolbarStyle = .unified
         window.isReleasedWhenClosed = false
@@ -42,7 +42,7 @@ final class AppWindowController {
         )
         let hostingController = NSHostingController(rootView: contentView)
         let window = NSWindow(contentViewController: hostingController)
-        window.title = "Welcome to MacChargePilot"
+        window.title = L10n.tr("window.onboarding.title")
         window.styleMask = [.titled, .closable]
         window.isReleasedWhenClosed = false
         window.center()

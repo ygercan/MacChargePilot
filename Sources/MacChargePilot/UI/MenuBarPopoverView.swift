@@ -57,13 +57,13 @@ struct MenuBarPopoverView: View {
         HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 5) {
-                    Text("MacChargePilot")
+                    Text(L10n.tr("app.name"))
                         .font(.headline)
                     Text("v\(updateChecker.currentVersionString)")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
-                Text(coordinator.lastDirective.statusSummary)
+                Text(coordinator.lastDirective.statusKind.localizedSummary)
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -71,7 +71,7 @@ struct MenuBarPopoverView: View {
 
             Spacer(minLength: 4)
 
-            Text(coordinator.lastDirective.mode.badgeTitle)
+            Text(coordinator.lastDirective.mode.localizedBadgeTitle)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(statusColor)
                 .padding(.horizontal, 7)
@@ -131,7 +131,7 @@ struct MenuBarPopoverView: View {
                     Text("→").foregroundStyle(.tertiary)
                     Label(systemWattsText, systemImage: "desktopcomputer")
                     Spacer()
-                    Text(coordinator.activeBackend.shortBadge)
+                    Text(coordinator.activeBackend.localizedShortBadge)
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(MacSignatureStyle.accent)
                         .padding(.horizontal, 5)
@@ -146,7 +146,7 @@ struct MenuBarPopoverView: View {
                 HStack(spacing: 5) {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)
-                    Text("Adapter below system load — battery draining.")
+                    Text(L10n.tr("popover.adapter_insufficient"))
                         .foregroundStyle(.orange)
                 }
                 .font(.caption2)
@@ -160,11 +160,11 @@ struct MenuBarPopoverView: View {
         let cal = coordinator.engineState.calibration
         return VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Label(cal.phase.title, systemImage: "arrow.triangle.2.circlepath")
+                Label(cal.phase.localizedTitle, systemImage: "arrow.triangle.2.circlepath")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(MacSignatureStyle.accent)
                 Spacer()
-                Button("Cancel") {
+                Button(L10n.tr("common.cancel")) {
                     coordinator.cancelCalibration()
                 }
                 .buttonStyle(.borderless)
@@ -185,10 +185,10 @@ struct MenuBarPopoverView: View {
 
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Charge Limit")
+                Text(L10n.tr("popover.charge_limit"))
                     .font(.caption.weight(.semibold))
                 Spacer()
-                Text(coordinator.settings.isChargeLimitingEnabled ? "\(Int(sliderValue))%" : "Paused")
+                Text(coordinator.settings.isChargeLimitingEnabled ? "\(Int(sliderValue))%" : L10n.tr("popover.paused"))
                     .font(.caption.weight(.bold).monospacedDigit())
                     .foregroundStyle(coordinator.settings.isChargeLimitingEnabled ? MacSignatureStyle.accent : .secondary)
             }
@@ -206,7 +206,7 @@ struct MenuBarPopoverView: View {
                     }
                 )
                 .controlSize(.small)
-                .accessibilityLabel("Charge limit percentage")
+                .accessibilityLabel(L10n.tr("popover.limit_accessibility"))
 
                 HStack(spacing: 6) {
                     ForEach([60, 80, 90, 100], id: \.self) { preset in
@@ -227,7 +227,7 @@ struct MenuBarPopoverView: View {
                     } label: {
                         HStack(spacing: 4) {
                             Image(systemName: "lock.open")
-                            Text("Unlock 20–100%, Sailing & Calibration…")
+                            Text(L10n.tr("popover.unlock_helper"))
                             Spacer()
                             Image(systemName: "chevron.right")
                         }
@@ -264,7 +264,7 @@ struct MenuBarPopoverView: View {
             Button {
                 coordinator.toggleTopUp()
             } label: {
-                Label("Top Up", systemImage: "arrow.up.circle")
+                Label(L10n.tr("popover.top_up"), systemImage: "arrow.up.circle")
                     .frame(maxWidth: .infinity)
             }
             .adaptiveSecondaryButtonStyle()
@@ -275,7 +275,7 @@ struct MenuBarPopoverView: View {
             Button {
                 coordinator.toggleForcedDischarge()
             } label: {
-                Label("Discharge", systemImage: "arrow.down.circle")
+                Label(L10n.tr("popover.discharge"), systemImage: "arrow.down.circle")
                     .frame(maxWidth: .infinity)
             }
             .adaptiveSecondaryButtonStyle()
@@ -286,8 +286,11 @@ struct MenuBarPopoverView: View {
             Button {
                 coordinator.toggleLimitPaused()
             } label: {
-                Label(coordinator.settings.isChargeLimitingEnabled ? "Pause" : "Resume", systemImage: coordinator.settings.isChargeLimitingEnabled ? "pause.circle" : "play.circle")
-                    .frame(maxWidth: .infinity)
+                Label(
+                    coordinator.settings.isChargeLimitingEnabled ? L10n.tr("popover.pause") : L10n.tr("popover.resume"),
+                    systemImage: coordinator.settings.isChargeLimitingEnabled ? "pause.circle" : "play.circle"
+                )
+                .frame(maxWidth: .infinity)
             }
             .adaptiveSecondaryButtonStyle()
             .controlSize(.small)
@@ -298,25 +301,25 @@ struct MenuBarPopoverView: View {
     private var telemetryStrip: some View {
         HStack(spacing: 0) {
             metricCell(
-                title: "Temp",
+                title: L10n.tr("popover.metric.temp"),
                 value: coordinator.telemetry.averageTempC.map { String(format: "%.1f°C", $0) } ?? "--",
                 accent: (coordinator.telemetry.averageTempC ?? 0) >= coordinator.settings.heatProtectionThresholdC ? .orange : .primary
             )
             Divider().frame(height: 24)
             metricCell(
-                title: "Health",
+                title: L10n.tr("popover.metric.health"),
                 value: String(format: "%.0f%%", coordinator.telemetry.rawHealthPercent),
                 accent: coordinator.telemetry.rawHealthPercent < 80 ? .orange : .primary
             )
             Divider().frame(height: 24)
             metricCell(
-                title: "Cycles",
+                title: L10n.tr("popover.metric.cycles"),
                 value: "\(coordinator.telemetry.cycleCount)",
                 accent: .primary
             )
             Divider().frame(height: 24)
             metricCell(
-                title: "Voltage",
+                title: L10n.tr("popover.metric.voltage"),
                 value: String(format: "%.1fV", Double(coordinator.telemetry.voltageMV) / 1000.0),
                 accent: .primary
             )
@@ -340,11 +343,11 @@ struct MenuBarPopoverView: View {
     private var energyConsumersCard: some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack {
-                Text("Top Energy Apps")
+                Text(L10n.tr("popover.top_energy_apps"))
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Spacer()
-                Button("Details") {
+                Button(L10n.tr("popover.details")) {
                     onOpenSettings(.health)
                 }
                 .buttonStyle(.borderless)
@@ -369,7 +372,7 @@ struct MenuBarPopoverView: View {
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.secondary)
                     if app.canQuit {
-                        Button("Quit") {
+                        Button(L10n.tr("common.quit")) {
                             coordinator.quitEnergyApp(pid: app.pid)
                         }
                         .buttonStyle(.borderless)
@@ -396,7 +399,7 @@ struct MenuBarPopoverView: View {
         case .checking:
             HStack(spacing: 6) {
                 ProgressView().controlSize(.small)
-                Text("Checking for updates…")
+                Text(L10n.tr("popover.update.checking"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -406,9 +409,9 @@ struct MenuBarPopoverView: View {
         case .upToDate(let current):
             HStack(spacing: 6) {
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(.green).font(.caption)
-                Text("Up to date (v\(current))").font(.caption2)
+                Text(L10n.fmt("popover.update.up_to_date", current)).font(.caption2)
                 Spacer()
-                Button("Dismiss") { updateChecker.clearStatus() }
+                Button(L10n.tr("common.dismiss")) { updateChecker.clearStatus() }
                     .buttonStyle(.borderless)
                     .font(.caption2)
             }
@@ -417,9 +420,9 @@ struct MenuBarPopoverView: View {
         case .updateAvailable(let latest, let url):
             HStack(spacing: 6) {
                 Image(systemName: "arrow.down.circle.fill").foregroundStyle(MacSignatureStyle.accent).font(.caption)
-                Text("v\(latest) available").font(.caption2.weight(.medium))
+                Text(L10n.fmt("popover.update.available", latest)).font(.caption2.weight(.medium))
                 Spacer()
-                Button("Download") { NSWorkspace.shared.open(url) }
+                Button(L10n.tr("popover.update.download")) { NSWorkspace.shared.open(url) }
                     .adaptivePrimaryButtonStyle()
                     .controlSize(.mini)
             }
@@ -430,7 +433,7 @@ struct MenuBarPopoverView: View {
                 Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange).font(.caption)
                 Text(message).font(.caption2).lineLimit(2)
                 Spacer()
-                Button("Releases") { NSWorkspace.shared.open(GitHubUpdateChecker.releasesPageURL) }
+                Button(L10n.tr("popover.update.releases")) { NSWorkspace.shared.open(GitHubUpdateChecker.releasesPageURL) }
                     .buttonStyle(.borderless)
                     .font(.caption2)
             }
@@ -444,7 +447,7 @@ struct MenuBarPopoverView: View {
             Button {
                 onOpenSettings(.general)
             } label: {
-                Label("Settings…", systemImage: "gearshape")
+                Label(L10n.tr("popover.footer.settings"), systemImage: "gearshape")
             }
             .buttonStyle(.borderless)
             .font(.caption)
@@ -452,14 +455,14 @@ struct MenuBarPopoverView: View {
 
             Spacer()
 
-            Button("Check Updates") {
+            Button(L10n.tr("popover.footer.check_updates")) {
                 updateChecker.checkForUpdates()
             }
             .buttonStyle(.borderless)
             .font(.caption)
             .disabled(updateChecker.state == .checking)
 
-            Button("Quit") {
+            Button(L10n.tr("common.quit")) {
                 NSApp.terminate(nil)
             }
             .buttonStyle(.borderless)
@@ -498,31 +501,31 @@ struct MenuBarPopoverView: View {
         if mins > 0 && mins < 1440 {
             let h = mins / 60
             let m = mins % 60
-            return h > 0 ? "\(h)h \(m)m" : "\(m)m"
+            return h > 0 ? L10n.fmt("popover.time_hm", h, m) : L10n.fmt("popover.time_m", m)
         }
         if coordinator.telemetry.externalConnected {
             if let watts = coordinator.telemetry.adapterWatts {
-                return "\(watts)W AC"
+                return L10n.fmt("popover.adapter_watts", watts)
             }
-            return "AC Power"
+            return L10n.tr("popover.ac_power")
         }
-        return "Battery"
+        return L10n.tr("popover.battery")
     }
 
     private var adapterWattsText: String {
         if let est = coordinator.telemetry.estimatedAdapterInputWatts {
-            return String(format: "%.0fW In", est)
+            return L10n.fmt("popover.adapter_in", est)
         }
         if let rated = coordinator.telemetry.adapterWatts {
-            return "\(rated)W PD"
+            return L10n.fmt("popover.adapter_pd", rated)
         }
-        return "AC"
+        return L10n.tr("popover.ac_short")
     }
 
     private var systemWattsText: String {
         if let sys = coordinator.telemetry.systemPowerWatts {
-            return String(format: "%.0fW Sys", sys)
+            return L10n.fmt("popover.sys_watts", sys)
         }
-        return "Sys"
+        return L10n.tr("popover.sys_short")
     }
 }

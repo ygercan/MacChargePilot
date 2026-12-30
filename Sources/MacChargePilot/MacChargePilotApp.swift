@@ -64,7 +64,7 @@ private struct MenuBarStatusLabel: View {
                     .monospacedDigit()
             }
         }
-        .accessibilityLabel("MacChargePilot \(coordinator.telemetry.macOSPercent)% \(coordinator.lastDirective.mode.badgeTitle)")
+        .accessibilityLabel(L10n.fmt("popover.accessibility_label", coordinator.telemetry.macOSPercent, coordinator.lastDirective.mode.localizedBadgeTitle))
     }
 
     private var iconSymbol: String {

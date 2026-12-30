@@ -61,8 +61,8 @@ final class AlertBannerController {
         lastAlertTimes.removeValue(forKey: "test-alert")
         post(
             key: "test-alert",
-            title: "MacChargePilot Alert Test",
-            message: "Floating HUD alerts are active and respect Reduce Motion & Transparency.",
+            title: L10n.tr("alert.test.title"),
+            message: L10n.tr("alert.test.body"),
             severity: .info,
             style: effectiveStyle,
             cooldownSeconds: 0
@@ -183,7 +183,7 @@ private struct FloatingHUDView: View {
                     .foregroundStyle(.secondary)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Dismiss alert")
+            .accessibilityLabel(L10n.tr("alert.dismiss_accessibility"))
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)

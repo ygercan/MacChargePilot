@@ -41,6 +41,33 @@ public enum ChargeMode: String, Equatable, Sendable {
     }
 }
 
+/// Typed status descriptor emitted by `ChargeEngine` so the app layer can localize cleanly.
+public enum ChargeStatusKind: Equatable, Sendable {
+    case initializing
+    case runningOnBattery
+    case calibrationPhase(CalibrationPhase)
+    case calibrationPausedCooling
+    case calibrationPausedClamshell
+    case calibrationBalancing
+    case calibrationCompleted(limit: Int)
+    case calibrationCancelled(reason: String)
+    case heatGuardActive(tempC: Double?, thresholdC: Double)
+    case chargingLimitPaused
+    case acPowerFull
+    case telemetryOnly
+    case topUpActive
+    case macOSCalibrating
+    case nativeLimitOff
+    case nativeLimitHolding(limit: Int)
+    case nativeLimitCharging(limit: Int)
+    case reachedTargetSwitchedToAC(percent: Int)
+    case dischargeBlockedClamshell
+    case discharging(target: Int, floor: Int)
+    case limitReachedACBypass(limit: Int)
+    case sailingPaused(low: Int, high: Int)
+    case chargingTowardLimit(limit: Int)
+}
+
 /// Low-level hardware intent produced by `ChargeEngine`.
 public enum HardwareAction: Equatable, Sendable {
     case none
@@ -73,6 +100,7 @@ public struct ChargeDirective: Equatable, Sendable {
     public let statusSummary: String
     public let clamshellDischargeBlocked: Bool
     public let calibrationCompletedNow: Bool
+    public let statusKind: ChargeStatusKind
 
     public init(
         mode: ChargeMode,
@@ -83,7 +111,8 @@ public struct ChargeDirective: Equatable, Sendable {
         preventSystemSleep: Bool = false,
         statusSummary: String,
         clamshellDischargeBlocked: Bool = false,
-        calibrationCompletedNow: Bool = false
+        calibrationCompletedNow: Bool = false,
+        statusKind: ChargeStatusKind = .initializing
     ) {
         self.mode = mode
         self.hardwareAction = hardwareAction
@@ -94,6 +123,7 @@ public struct ChargeDirective: Equatable, Sendable {
         self.statusSummary = statusSummary
         self.clamshellDischargeBlocked = clamshellDischargeBlocked
         self.calibrationCompletedNow = calibrationCompletedNow
+        self.statusKind = statusKind
     }
 }
 
@@ -141,7 +171,8 @@ public enum ChargeEngine {
                 hardwareAction: .allowCharging,
                 magSafeLED: settings.magSafeLEDSyncEnabled ? .auto : nil,
                 preventSystemSleep: false,
-                statusSummary: "Running on battery power"
+                statusSummary: "Running on battery power",
+                statusKind: .runningOnBattery
             )
             return (next, directive)
         }
@@ -169,7 +200,8 @@ public enum ChargeEngine {
                     shouldDisablePowerUIMCL: powerUIEnabled,
                     magSafeLED: settings.magSafeLEDSyncEnabled ? .orange : nil,
                     preventSystemSleep: true,
-                    statusSummary: calState.phase.title
+                    statusSummary: calState.phase.title,
+                    statusKind: .calibrationPhase(calState.phase)
                 ))
             case .pauseChargeForHeat:
                 return (next, ChargeDirective(
@@ -178,7 +210,8 @@ public enum ChargeEngine {
                     shouldDisablePowerUIMCL: powerUIEnabled,
                     magSafeLED: settings.magSafeLEDSyncEnabled ? .orange : nil,
                     preventSystemSleep: true,
-                    statusSummary: "Calibration paused: cooling battery"
+                    statusSummary: "Calibration paused: cooling battery",
+                    statusKind: .calibrationPausedCooling
                 ))
             case .discharge:
                 return (next, ChargeDirective(
@@ -187,7 +220,8 @@ public enum ChargeEngine {
                     shouldDisablePowerUIMCL: powerUIEnabled,
                     magSafeLED: settings.magSafeLEDSyncEnabled ? .off : nil,
                     preventSystemSleep: true,
-                    statusSummary: calState.phase.title
+                    statusSummary: calState.phase.title,
+                    statusKind: .calibrationPhase(calState.phase)
                 ))
             case .pauseDischargeForClamshell:
                 return (next, ChargeDirective(
@@ -197,7 +231,8 @@ public enum ChargeEngine {
                     magSafeLED: settings.magSafeLEDSyncEnabled ? .orange : nil,
                     preventSystemSleep: true,
                     statusSummary: "Calibration paused: open lid to discharge safely",
-                    clamshellDischargeBlocked: true
+                    clamshellDischargeBlocked: true,
+                    statusKind: .calibrationPausedClamshell
                 ))
             case .holdAtFull:
                 return (next, ChargeDirective(
@@ -206,7 +241,8 @@ public enum ChargeEngine {
                     shouldDisablePowerUIMCL: powerUIEnabled,
                     magSafeLED: settings.magSafeLEDSyncEnabled ? .green : nil,
                     preventSystemSleep: true,
-                    statusSummary: "Calibration balancing at 100%"
+                    statusSummary: "Calibration balancing at 100%",
+                    statusKind: .calibrationBalancing
                 ))
             case .completed:
                 return (next, ChargeDirective(
@@ -216,7 +252,8 @@ public enum ChargeEngine {
                     magSafeLED: settings.magSafeLEDSyncEnabled ? .green : nil,
                     preventSystemSleep: false,
                     statusSummary: "Calibration complete • holding \(calState.targetLimitPercent)%",
-                    calibrationCompletedNow: true
+                    calibrationCompletedNow: true,
+                    statusKind: .calibrationCompleted(limit: calState.targetLimitPercent)
                 ))
             case .cancelled(let reason):
                 return (next, ChargeDirective(
@@ -224,7 +261,8 @@ public enum ChargeEngine {
                     hardwareAction: .allowCharging,
                     magSafeLED: settings.magSafeLEDSyncEnabled ? .auto : nil,
                     preventSystemSleep: false,
-                    statusSummary: "Calibration cancelled: \(reason)"
+                    statusSummary: "Calibration cancelled: \(reason)",
+                    statusKind: .calibrationCancelled(reason: reason)
                 ))
             case .inactive:
                 break
@@ -247,7 +285,8 @@ public enum ChargeEngine {
                         hardwareAction: backend == .smcDirect ? .inhibitCharging : .none,
                         magSafeLED: settings.magSafeLEDSyncEnabled ? .orange : nil,
                         preventSystemSleep: false,
-                        statusSummary: formatHeatSummary(telemetry: telemetry, threshold: settings.heatProtectionThresholdC)
+                        statusSummary: formatHeatSummary(telemetry: telemetry, threshold: settings.heatProtectionThresholdC),
+                        statusKind: .heatGuardActive(tempC: telemetry.averageTempC, thresholdC: settings.heatProtectionThresholdC)
                     ))
                 }
             }
@@ -259,7 +298,8 @@ public enum ChargeEngine {
                 shouldDisablePowerUIMCL: powerUIEnabled,
                 magSafeLED: settings.magSafeLEDSyncEnabled ? (telemetry.isCharging ? .orange : .green) : nil,
                 preventSystemSleep: false,
-                statusSummary: telemetry.isCharging ? "Charging to 100% (limit paused)" : "AC power connected (full)"
+                statusSummary: telemetry.isCharging ? "Charging to 100% (limit paused)" : "AC power connected (full)",
+                statusKind: telemetry.isCharging ? .chargingLimitPaused : .acPowerFull
             ))
         }
 
@@ -270,7 +310,8 @@ public enum ChargeEngine {
                 mode: mode,
                 hardwareAction: .none,
                 preventSystemSleep: false,
-                statusSummary: "Telemetry only • install helper or use macOS 26.4+"
+                statusSummary: "Telemetry only • install helper or use macOS 26.4+",
+                statusKind: .telemetryOnly
             ))
         }
 
@@ -288,7 +329,8 @@ public enum ChargeEngine {
                         hardwareAction: .none,
                         shouldDisablePowerUIMCL: powerUIEnabled,
                         preventSystemSleep: settings.sleepBehavior == .disableSleepUntilLimit,
-                        statusSummary: "Top Up to 100% active"
+                        statusSummary: "Top Up to 100% active",
+                        statusKind: .topUpActive
                     ))
                 }
             }
@@ -303,7 +345,8 @@ public enum ChargeEngine {
                     hardwareAction: .none,
                     desiredPowerUILimit: targetLimit < 100 ? targetLimit : nil,
                     preventSystemSleep: false,
-                    statusSummary: "macOS is temporarily charging to 100% to calibrate"
+                    statusSummary: "macOS is temporarily charging to 100% to calibrate",
+                    statusKind: .macOSCalibrating
                 ))
             } else if next.detectedMacOSCalibration && telemetry.isTrulyFull {
                 next.detectedMacOSCalibration = false
@@ -326,7 +369,8 @@ public enum ChargeEngine {
                     mode: telemetry.isCharging ? .normalCharging : .acBypass,
                     hardwareAction: .none,
                     shouldDisablePowerUIMCL: powerUIEnabled,
-                    statusSummary: "Native limit off (charging to 100%)"
+                    statusSummary: "Native limit off (charging to 100%)",
+                    statusKind: .nativeLimitOff
                 ))
             }
 
@@ -338,7 +382,8 @@ public enum ChargeEngine {
                 preventSystemSleep: false,
                 statusSummary: atLimit
                     ? "Native limit \(targetLimit)% • running on AC"
-                    : "Native limit \(targetLimit)% active"
+                    : "Native limit \(targetLimit)% active",
+                statusKind: atLimit ? .nativeLimitHolding(limit: targetLimit) : .nativeLimitCharging(limit: targetLimit)
             ))
         }
 
@@ -359,7 +404,8 @@ public enum ChargeEngine {
                             shouldDisablePowerUIMCL: powerUIEnabled,
                             magSafeLED: settings.magSafeLEDSyncEnabled ? .orange : nil,
                             preventSystemSleep: false,
-                            statusSummary: formatHeatSummary(telemetry: telemetry, threshold: settings.heatProtectionThresholdC)
+                            statusSummary: formatHeatSummary(telemetry: telemetry, threshold: settings.heatProtectionThresholdC),
+                            statusKind: .heatGuardActive(tempC: telemetry.averageTempC, thresholdC: settings.heatProtectionThresholdC)
                         ))
                     }
                 }
@@ -369,7 +415,8 @@ public enum ChargeEngine {
                     shouldDisablePowerUIMCL: powerUIEnabled,
                     magSafeLED: settings.magSafeLEDSyncEnabled ? .orange : nil,
                     preventSystemSleep: settings.sleepBehavior == .disableSleepUntilLimit,
-                    statusSummary: "Top Up to 100% active"
+                    statusSummary: "Top Up to 100% active",
+                    statusKind: .topUpActive
                 ))
             }
         }
@@ -391,7 +438,8 @@ public enum ChargeEngine {
                     shouldDisablePowerUIMCL: powerUIEnabled,
                     magSafeLED: settings.magSafeLEDSyncEnabled ? .green : nil,
                     preventSystemSleep: false,
-                    statusSummary: "Reached \(percent)% • switched to AC power"
+                    statusSummary: "Reached \(percent)% • switched to AC power",
+                    statusKind: .reachedTargetSwitchedToAC(percent: percent)
                 ))
             }
 
@@ -403,7 +451,8 @@ public enum ChargeEngine {
                     magSafeLED: settings.magSafeLEDSyncEnabled ? .green : nil,
                     preventSystemSleep: false,
                     statusSummary: "Discharge blocked: lid closed with external display",
-                    clamshellDischargeBlocked: true
+                    clamshellDischargeBlocked: true,
+                    statusKind: .dischargeBlockedClamshell
                 ))
             }
 
@@ -413,7 +462,8 @@ public enum ChargeEngine {
                 shouldDisablePowerUIMCL: powerUIEnabled,
                 magSafeLED: settings.magSafeLEDSyncEnabled ? (settings.magSafeBlinkOnDischarge ? .orange : .off) : nil,
                 preventSystemSleep: true,
-                statusSummary: "Discharging to \(stopThreshold)% (floor \(safetyFloor)%)"
+                statusSummary: "Discharging to \(stopThreshold)% (floor \(safetyFloor)%)",
+                statusKind: .discharging(target: stopThreshold, floor: safetyFloor)
             ))
         }
 
@@ -430,7 +480,8 @@ public enum ChargeEngine {
                     magSafeLED: settings.magSafeLEDSyncEnabled ? .orange : nil,
                     preventSystemSleep: safeAction == .cutAdapterForDischarge,
                     statusSummary: formatHeatSummary(telemetry: telemetry, threshold: settings.heatProtectionThresholdC),
-                    clamshellDischargeBlocked: inhibitAction == .cutAdapterForDischarge && clamshellBlocked
+                    clamshellDischargeBlocked: inhibitAction == .cutAdapterForDischarge && clamshellBlocked,
+                    statusKind: .heatGuardActive(tempC: telemetry.averageTempC, thresholdC: settings.heatProtectionThresholdC)
                 ))
             }
         } else {
@@ -455,7 +506,8 @@ public enum ChargeEngine {
                 magSafeLED: settings.magSafeLEDSyncEnabled ? .green : nil,
                 preventSystemSleep: action == .cutAdapterForDischarge,
                 statusSummary: "Limit \(targetLimit)% reached • AC Bypass",
-                clamshellDischargeBlocked: backend != .smcDirect && clamshellBlocked
+                clamshellDischargeBlocked: backend != .smcDirect && clamshellBlocked,
+                statusKind: .limitReachedACBypass(limit: targetLimit)
             ))
         }
 
@@ -476,7 +528,8 @@ public enum ChargeEngine {
                     magSafeLED: settings.magSafeLEDSyncEnabled ? .green : nil,
                     preventSystemSleep: action == .cutAdapterForDischarge,
                     statusSummary: "Sailing (\(resumeFloor)%–\(targetLimit)%) • charging paused",
-                    clamshellDischargeBlocked: backend != .smcDirect && clamshellBlocked
+                    clamshellDischargeBlocked: backend != .smcDirect && clamshellBlocked,
+                    statusKind: .sailingPaused(low: resumeFloor, high: targetLimit)
                 ))
             } else {
                 next.isInSailingHold = false
@@ -492,7 +545,8 @@ public enum ChargeEngine {
             shouldDisablePowerUIMCL: powerUIEnabled && backend == .smcDirect,
             magSafeLED: settings.magSafeLEDSyncEnabled ? .orange : nil,
             preventSystemSleep: keepAwake,
-            statusSummary: "Charging toward \(targetLimit)%"
+            statusSummary: "Charging toward \(targetLimit)%",
+            statusKind: .chargingTowardLimit(limit: targetLimit)
         ))
     }
 

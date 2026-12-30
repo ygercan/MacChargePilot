@@ -284,5 +284,66 @@ final class ChargeEngineTests: XCTestCase {
         XCTAssertEqual(directive.mode, .calibrating)
         XCTAssertEqual(directive.hardwareAction, .allowCharging)
         XCTAssertTrue(directive.preventSystemSleep)
+        XCTAssertEqual(directive.statusKind, .calibrationPhase(.chargingToFullInitial))
+    }
+
+    func testChargeStatusKindMapping() {
+        var settings = AppSettings()
+        settings.chargeLimitPercent = 80
+        settings.sailingEnabled = true
+        settings.sailingMarginPercent = 5
+
+        // On battery
+        var batteryTelemetry = BatteryTelemetry()
+        batteryTelemetry.externalConnected = false
+        let (_, batteryDir) = ChargeEngine.evaluate(
+            telemetry: batteryTelemetry, settings: settings, capabilities: smcCaps,
+            powerUISupported: true, powerUIEnabled: false, powerUILimit: 100, state: ChargeEngineState()
+        )
+        XCTAssertEqual(batteryDir.statusKind, .runningOnBattery)
+
+        // Sailing pause
+        var sailingTelemetry = BatteryTelemetry()
+        sailingTelemetry.externalConnected = true
+        sailingTelemetry.macOSPercent = 80
+        let (sailingState, hitLimitDir) = ChargeEngine.evaluate(
+            telemetry: sailingTelemetry, settings: settings, capabilities: smcCaps,
+            powerUISupported: false, powerUIEnabled: false, powerUILimit: 100, state: ChargeEngineState()
+        )
+        XCTAssertEqual(hitLimitDir.statusKind, .limitReachedACBypass(limit: 80))
+
+        sailingTelemetry.macOSPercent = 77
+        let (_, sailingDir) = ChargeEngine.evaluate(
+            telemetry: sailingTelemetry, settings: settings, capabilities: smcCaps,
+            powerUISupported: false, powerUIEnabled: false, powerUILimit: 100, state: sailingState
+        )
+        XCTAssertEqual(sailingDir.statusKind, .sailingPaused(low: 75, high: 80))
+
+        // Heat guard
+        var hotTelemetry = BatteryTelemetry()
+        hotTelemetry.externalConnected = true
+        hotTelemetry.macOSPercent = 50
+        hotTelemetry.tempTB0T = 36.0
+        let (_, heatDir) = ChargeEngine.evaluate(
+            telemetry: hotTelemetry, settings: settings, capabilities: smcCaps,
+            powerUISupported: false, powerUIEnabled: false, powerUILimit: 100, state: ChargeEngineState()
+        )
+        XCTAssertEqual(heatDir.statusKind, .heatGuardActive(tempC: 36.0, thresholdC: 35.0))
+
+        // Clamshell block
+        var dischargeState = ChargeEngineState()
+        dischargeState.isForcedDischargeActive = true
+        dischargeState.forcedDischargeTargetPercent = 80
+        var clamshellTelemetry = BatteryTelemetry()
+        clamshellTelemetry.externalConnected = true
+        clamshellTelemetry.macOSPercent = 90
+        clamshellTelemetry.isClamshellClosed = true
+        clamshellTelemetry.hasExternalDisplay = true
+        let (_, blockedDir) = ChargeEngine.evaluate(
+            telemetry: clamshellTelemetry, settings: settings, capabilities: smcCaps,
+            powerUISupported: false, powerUIEnabled: false, powerUILimit: 100, state: dischargeState
+        )
+        XCTAssertEqual(blockedDir.statusKind, .dischargeBlockedClamshell)
     }
 }
+

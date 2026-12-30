@@ -1,0 +1,343 @@
+/* English (Primary) localization for MacChargePilot */
+
+/* App & Window Titles */
+"app.name" = "MacChargePilot";
+"window.settings.title" = "MacChargePilot Settings";
+"window.onboarding.title" = "Welcome to MacChargePilot";
+
+/* Charge Modes */
+"mode.on_battery" = "On Battery";
+"mode.charging" = "Charging";
+"mode.ac_bypass" = "AC Bypass";
+"mode.sailing" = "Sailing";
+"mode.top_up" = "Top Up";
+"mode.discharging" = "Discharging";
+"mode.heat_guard" = "Heat Guard";
+"mode.calibrating" = "Calibrating";
+"mode.macos_calibrating" = "macOS Calibrating";
+
+/* Status Summaries */
+"status.initializing" = "Initializing…";
+"status.running_on_battery" = "Running on battery power";
+"status.calibration_paused_cooling" = "Calibration paused: cooling battery";
+"status.calibration_paused_clamshell" = "Calibration paused: open lid to discharge safely";
+"status.calibration_balancing" = "Calibration balancing at 100%";
+"status.calibration_completed" = "Calibration complete • holding %d%%";
+"status.calibration_cancelled" = "Calibration cancelled: %@";
+"status.heat_guard_with_temp" = "Heat Guard active (%.1f°C ≥ %.0f°C)";
+"status.heat_guard" = "Heat Guard active (≥ %.0f°C)";
+"status.charging_limit_paused" = "Charging to 100% (limit paused)";
+"status.ac_power_full" = "AC power connected (full)";
+"status.telemetry_only" = "Telemetry only • install helper or use macOS 26.4+";
+"status.top_up_active" = "Top Up to 100% active";
+"status.macos_calibrating" = "macOS is temporarily charging to 100% to calibrate";
+"status.native_limit_off" = "Native limit off (charging to 100%)";
+"status.native_limit_holding" = "Native limit %d%% • running on AC";
+"status.native_limit_charging" = "Native limit %d%% active";
+"status.reached_target_ac" = "Reached %d%% • switched to AC power";
+"status.discharge_blocked_clamshell" = "Discharge blocked: lid closed with external display";
+"status.discharging" = "Discharging to %d%% (floor %d%%)";
+"status.limit_reached_bypass" = "Limit %d%% reached • AC Bypass";
+"status.sailing_paused" = "Sailing (%d%%–%d%%) • charging paused";
+"status.charging_toward_limit" = "Charging toward %d%%";
+
+/* Calibration Phases & Reasons */
+"calibration.phase.idle" = "Idle";
+"calibration.phase.charging_initial" = "Charging to 100% (1/5)";
+"calibration.phase.discharging_floor" = "Discharging to Floor (2/5)";
+"calibration.phase.recharging_full" = "Recharging to 100% (3/5)";
+"calibration.phase.holding_full" = "Balancing at 100% (4/5)";
+"calibration.phase.discharging_target" = "Returning to Limit (5/5)";
+"calibration.phase.completed" = "Calibration Completed";
+"calibration.phase.cancelled" = "Cancelled: %@";
+"calibration.reason.adapter_disconnected" = "Power adapter disconnected";
+"calibration.reason.user_cancelled" = "Cancelled by user";
+
+/* Menu Bar Display Modes */
+"menubar_mode.contextual" = "Contextual (% + Time / W)";
+"menubar_mode.icon_only" = "Icon Only";
+"menubar_mode.percentage" = "Percentage (%)";
+"menubar_mode.percentage_watts" = "Percentage & Watts";
+"menubar_mode.percentage_time" = "Percentage & Time";
+"menubar_mode.percentage_temp" = "Percentage & Temp";
+
+/* Sleep Behaviors */
+"sleep.keep_limit.title" = "Keep Charge Limit";
+"sleep.keep_limit.summary" = "Leaves current SMC inhibit state active during sleep.";
+"sleep.restore_normal.title" = "Allow Normal Charging";
+"sleep.restore_normal.summary" = "Temporarily clears SMC charge inhibit right before sleep.";
+"sleep.disable_sleep.title" = "Disable Sleep Until Limit";
+"sleep.disable_sleep.summary" = "Keeps the system awake while actively charging to your limit.";
+
+/* After macOS Calibration */
+"after_macos_cal.discharge" = "Discharge Back to Limit";
+"after_macos_cal.continue" = "Continue Full Calibration";
+"after_macos_cal.hold" = "Hold at 100% (AC Bypass)";
+
+/* Alert Styles */
+"alert_style.hud" = "Floating HUD Banner";
+"alert_style.notification" = "macOS Notifications";
+"alert_style.both" = "HUD Banner & Notifications";
+"alert_style.off" = "Off";
+
+/* MagSafe LED */
+"led.auto" = "Auto";
+"led.green" = "Green";
+"led.orange" = "Orange";
+"led.off" = "Off";
+
+/* Backends */
+"backend.smc_direct" = "SMC Direct";
+"backend.native_adapter" = "Native + Adapter Mode";
+"backend.native_powerui" = "Native PowerUI";
+"backend.read_only" = "Read-Only Telemetry";
+"backend_short.smc" = "SMC";
+"backend_short.hybrid" = "Hybrid";
+"backend_short.native" = "Native";
+"backend_short.monitor" = "Monitor";
+
+/* Common Actions */
+"common.cancel" = "Cancel";
+"common.quit" = "Quit";
+"common.dismiss" = "Dismiss";
+"common.done" = "Done";
+"common.off" = "Off";
+"common.active" = "Active";
+"common.turn_on" = "Turn On";
+"common.turn_off" = "Turn Off";
+
+/* Menu Bar Popover */
+"popover.adapter_insufficient" = "Adapter below system load — battery draining.";
+"popover.charge_limit" = "Charge Limit";
+"popover.paused" = "Paused";
+"popover.limit_accessibility" = "Charge limit percentage";
+"popover.unlock_helper" = "Unlock 20–100%, Sailing & Calibration…";
+"popover.top_up" = "Top Up";
+"popover.discharge" = "Discharge";
+"popover.pause" = "Pause";
+"popover.resume" = "Resume";
+"popover.metric.temp" = "Temp";
+"popover.metric.health" = "Health";
+"popover.metric.cycles" = "Cycles";
+"popover.metric.voltage" = "Voltage";
+"popover.top_energy_apps" = "Top Energy Apps";
+"popover.details" = "Details";
+"popover.time_hm" = "%dh %dm";
+"popover.time_m" = "%dm";
+"popover.adapter_watts" = "%dW AC";
+"popover.ac_power" = "AC Power";
+"popover.battery" = "Battery";
+"popover.adapter_in" = "%.0fW In";
+"popover.adapter_pd" = "%dW PD";
+"popover.ac_short" = "AC";
+"popover.sys_watts" = "%.0fW Sys";
+"popover.sys_short" = "Sys";
+"popover.update.checking" = "Checking for updates…";
+"popover.update.up_to_date" = "Up to date (v%@)";
+"popover.update.available" = "v%@ available";
+"popover.update.download" = "Download";
+"popover.update.releases" = "Releases";
+"popover.footer.settings" = "Settings…";
+"popover.footer.check_updates" = "Check Updates";
+"popover.accessibility_label" = "MacChargePilot %d%% %@";
+
+/* Onboarding */
+"onboarding.subtitle" = "Choose how you want to protect your Apple Silicon battery.";
+"onboarding.native.title" = "Native Mode";
+"onboarding.native.badge" = "Zero Root";
+"onboarding.native.b1" = "Uses macOS 26.4+ PowerUI (80–100%)";
+"onboarding.native.b2" = "Live watts, 3-cell temps & USB-PD X-Ray";
+"onboarding.native.b3" = "Local health history & Swift Charts";
+"onboarding.native.b4" = "Custom battery & unplug alerts";
+"onboarding.full.title" = "Full SMC Mode";
+"onboarding.full.badge" = "Optional Helper";
+"onboarding.full.b1" = "20–100% custom limit & true AC Bypass";
+"onboarding.full.b2" = "Sailing Mode & Heat Protection";
+"onboarding.full.b3" = "Forced Discharge & 5-step Calibration";
+"onboarding.full.b4" = "MagSafe 3 LED & instant Auto LPM";
+"onboarding.status.helper_connected" = "Helper connected • Active backend: %@";
+"onboarding.status.native_supported" = "Detected: Native PowerUI Charge Limit supported on this Mac.";
+"onboarding.status.telemetry_ready" = "Detected: Telemetry ready. Install the optional helper to control charging.";
+"onboarding.launch_at_login" = "Launch at Login (off by default)";
+"onboarding.privacy_note" = "Zero telemetry. No background network traffic unless you enable weekly update checks in Settings.";
+"onboarding.continue_native" = "Continue in Native Mode";
+"onboarding.install_helper" = "Install Privileged Helper…";
+"onboarding.installing" = "Installing…";
+
+/* Settings Sections */
+"settings.section.general" = "General";
+"settings.section.charging" = "Charging & Calibration";
+"settings.section.protection" = "Protection & Automation";
+"settings.section.health" = "Health & History";
+"settings.section.hardware" = "Helper & Hardware";
+"settings.section.updates" = "Updates & Privacy";
+
+/* Settings: General */
+"settings.general.core" = "Core";
+"settings.general.enable_limiting" = "Enable charge limiting";
+"settings.general.launch_at_login" = "Launch at Login";
+"settings.general.use_hardware_pct" = "Use raw hardware battery percentage";
+"settings.general.menubar" = "Menu Bar Display";
+"settings.general.display_format" = "Display Format";
+"settings.general.sleep" = "Sleep Behavior";
+"settings.general.when_sleeps" = "When Mac sleeps";
+"settings.general.shortcuts" = "Global Shortcuts (2+ modifiers required)";
+"settings.general.top_up_shortcut_toggle" = "Top Up 100% shortcut";
+"settings.general.top_up_shortcut_label" = "Top Up Shortcut";
+"settings.general.lpm_shortcut_toggle" = "Low Power Mode shortcut";
+"settings.general.lpm_shortcut_label" = "Low Power Shortcut";
+
+/* Settings: Charging & Calibration */
+"settings.charging.limit_section" = "Charge Limit";
+"settings.charging.target_limit" = "Target Limit";
+"settings.charging.native_limit" = "Native Charge Limit";
+"settings.charging.native_off_option" = "100% (Off)";
+"settings.charging.sub80_note" = "Sub-80% limits, Sailing Mode, and Discharge require the optional Privileged Helper.";
+"settings.charging.sailing_section" = "Sailing Mode & Discharge";
+"settings.charging.sailing_toggle" = "Enable Sailing Mode hysteresis";
+"settings.charging.sailing_margin" = "Sailing Margin";
+"settings.charging.auto_discharge" = "Automatic Discharge above limit";
+"settings.charging.clamshell_discharge" = "Allow discharge in Clamshell Mode (external display)";
+"settings.charging.clamshell_note" = "Disabled by default to prevent Thunderbolt dock and external display drops when cutting AC power.";
+"settings.charging.calibration_section" = "Calibration Mode";
+"settings.charging.status" = "Status";
+"settings.charging.cancel_calibration" = "Cancel Calibration";
+"settings.charging.start_calibration" = "Start 5-Step Calibration Cycle";
+"settings.charging.hold_minutes" = "Hold at 100%: %d min";
+"settings.charging.reminder_interval_off" = "Reminder interval: Off";
+"settings.charging.reminder_interval_days" = "Reminder interval: %d days";
+"settings.charging.after_macos_cal" = "After macOS Calibration";
+
+/* Settings: Protection & Automation */
+"settings.protection.heat_section" = "Heat Protection & Safety Floor";
+"settings.protection.heat_toggle" = "Pause charging when battery is hot";
+"settings.protection.threshold" = "Threshold";
+"settings.protection.safety_floor" = "Discharge Safety Floor";
+"settings.protection.magsafe_section" = "MagSafe 3 LED";
+"settings.protection.magsafe_sync" = "Sync LED with charge state";
+"settings.protection.magsafe_sleep_off" = "Turn LED off during sleep";
+"settings.protection.lpm_section" = "Low Power Mode Automation";
+"settings.protection.lpm_unplug" = "Instant Low Power Mode on unplug (pmset)";
+"settings.protection.lpm_below_off" = "Enable on battery below: Off";
+"settings.protection.lpm_below_pct" = "Enable on battery below: %d%%";
+"settings.protection.current_state" = "Current State";
+"settings.protection.alerts_section" = "Alerts & HUD Banner";
+"settings.protection.delivery_style" = "Delivery Style";
+"settings.protection.alert_unplug" = "Alert when charger disconnects";
+"settings.protection.alert_heat" = "Alert when Heat Guard pauses charging";
+"settings.protection.alert_adapter" = "Alert when adapter is below system load";
+"settings.protection.send_test_alert" = "Send Test Alert";
+
+/* Settings: Health & History */
+"settings.health.summary_section" = "Battery Health Summary";
+"settings.health.raw_health" = "Raw Capacity Health";
+"settings.health.nominal_health" = "Nominal Health (macOS-like)";
+"settings.health.cycle_count" = "Cycle Count";
+"settings.health.pack_model" = "Pack Model";
+"settings.health.history_section" = "Daily Health History (Local JSON)";
+"settings.health.no_history" = "No history records collected yet.";
+"settings.health.chart_date" = "Date";
+"settings.health.chart_health" = "Health";
+"settings.health.export_json" = "Export JSON…";
+"settings.health.clear_history" = "Clear History";
+"settings.health.thermals_section" = "3-Cell SMC Thermals";
+"settings.health.cell1" = "Cell 1 (TB0T)";
+"settings.health.cell2" = "Cell 2 (TB1T)";
+"settings.health.cell3" = "Cell 3 (TB2T)";
+"settings.health.spread" = "Spread (Δ)";
+"settings.health.adapter_section" = "USB-PD Adapter & Power Flow";
+"settings.health.adapter" = "Adapter";
+"settings.health.adapter_generic" = "USB-C / MagSafe Power";
+"settings.health.disconnected" = "Disconnected";
+"settings.health.rated_negotiated" = "Rated / Negotiated";
+"settings.health.system_load" = "System Load (PSTR)";
+"settings.health.energy_section" = "Top Energy Consumers";
+"settings.health.include_background" = "Include background processes";
+"settings.health.sampling_apps" = "Sampling active apps…";
+"settings.health.cpu_percent" = "%.1f%% CPU";
+
+/* Settings: Helper & Hardware */
+"settings.hardware.backend_section" = "Detected Backend";
+"settings.hardware.active_backend" = "Active Backend";
+"settings.hardware.helper" = "Privileged Helper";
+"settings.hardware.connected" = "Connected";
+"settings.hardware.not_installed" = "Not Installed";
+"settings.hardware.powerui_mcl" = "PowerUI Native MCL";
+"settings.hardware.supported" = "Supported";
+"settings.hardware.unavailable" = "Unavailable";
+"settings.hardware.smc_section" = "SMC Register Matrix";
+"settings.hardware.key_chte" = "CHTE (Tahoe Charge Control)";
+"settings.hardware.key_ch0b" = "CH0B (Sequoia Charge Inhibit)";
+"settings.hardware.key_ch0c" = "CH0C (Sequoia Charge Cutoff)";
+"settings.hardware.key_chie" = "CHIE (AC Adapter Control / Discharge)";
+"settings.hardware.key_aclc" = "ACLC (MagSafe 3 LED)";
+"settings.hardware.gated_section" = "Gated Firmware Compatibility";
+"settings.hardware.adapter_mode_toggle" = "Enable Adapter Mode for sub-80% limits (CHIE)";
+"settings.hardware.adapter_mode_note" = "Direct SMC charge keys are firmware-gated on this macOS version. Enabling Adapter Mode uses watchdog-protected CHIE cycling while awake.";
+"settings.hardware.management_section" = "Helper Management";
+"settings.hardware.reinstall_helper" = "Reinstall Helper…";
+"settings.hardware.install_helper" = "Install Helper…";
+"settings.hardware.uninstall_helper" = "Uninstall Helper…";
+"settings.hardware.emergency_section" = "Emergency Recovery";
+"settings.hardware.emergency_reset" = "Emergency SMC Reset";
+"settings.hardware.cli_fallback" = "CLI fallback: `sudo %@ reset`";
+
+/* Settings: Updates & Privacy */
+"settings.updates.section" = "Version & Updates";
+"settings.updates.current_version" = "Current Version";
+"settings.updates.weekly_toggle" = "Check for updates weekly (off by default)";
+"settings.updates.check_button" = "Check for Updates…";
+"settings.updates.github_releases" = "GitHub Releases";
+"settings.updates.checking" = "Checking GitHub releases…";
+"settings.updates.up_to_date" = "You are running the latest version (v%@).";
+"settings.updates.available" = "v%@ is available.";
+"settings.updates.open_release" = "Open Release";
+"settings.updates.privacy_section" = "Privacy Guarantee";
+"settings.updates.privacy_body" = "MacChargePilot collects zero telemetry, analytics, or crash reports. Battery history stays strictly on disk at ~/Library/Application Support/MacChargePilot/history.json.";
+"settings.updates.privacy_network" = "Update checks use a rate-limit-free HEAD request to github.com/ygercan/MacChargePilot/releases/latest only when triggered manually or opted in.";
+
+/* Shortcut Recorder */
+"shortcut.press" = "Press shortcut…";
+"shortcut.hint_modifiers" = "Use 2+ modifiers + key";
+"shortcut.accessibility" = "Record global keyboard shortcut";
+
+/* Alerts & Coordinator Messages */
+"alert.dismiss_accessibility" = "Dismiss alert";
+"alert.test.title" = "MacChargePilot Alert Test";
+"alert.test.body" = "Floating HUD alerts are active and respect Reduce Motion & Transparency.";
+"alert.cal_done.title" = "Battery Calibration Complete";
+"alert.cal_done.body" = "Your MacBook is back at %d%% on AC power.";
+"alert.unplug.title" = "Power Adapter Disconnected";
+"alert.unplug.body" = "Now running on battery (%d%%).";
+"alert.low_battery.title" = "Battery at %d%%";
+"alert.low_battery.body" = "Plug in soon to keep your workflow uninterrupted.";
+"alert.heat.title" = "Heat Guard Paused Charging";
+"alert.heat.body" = "Battery reached %@. Charging will resume automatically after cooling.";
+"alert.heat.elevated_temp" = "elevated temperature";
+"alert.adapter.title" = "Adapter Below System Load";
+"alert.adapter.body" = "Battery draining at %.1f W while plugged in.";
+"alert.cal_reminder.title" = "Calibration Recommended";
+"alert.cal_reminder.body" = "Over %d days since last full calibration cycle.";
+
+/* Helper Status Messages */
+"helper.reset_ok" = "All whitelisted SMC registers restored to safe defaults.";
+"helper.reset_needs_helper" = "Emergency reset requires the privileged helper daemon.";
+"helper.waiting_auth" = "Waiting for administrator authorization…";
+"helper.installed" = "Privileged helper installed and connected.";
+"helper.uninstalling" = "Restoring SMC defaults and removing helper…";
+"helper.removed" = "Helper removed and SMC defaults restored.";
+
+/* System Service Messages */
+"update.err.unexpected" = "Unexpected network response.";
+"update.err.rate_limited" = "Rate limited by GitHub.";
+"update.err.http_status" = "GitHub returned status %d.";
+"update.err.no_latest" = "Could not determine latest release.";
+"update.err.parse_version" = "Could not parse release version.";
+"update.err.network" = "Could not check for updates.";
+"launch_login.err.applications" = "Launch at Login requires running MacChargePilot from /Applications.";
+"powerui.unavailable" = "Native PowerUI Charge Limit is unavailable on this Mac.";
+"powerui.missing_selectors" = "Required PowerUI charge-limit selectors are missing.";
+"powerui.disabled_ok" = "Native charge limit disabled (100%).";
+"powerui.disable_failed" = "Could not disable native charge limit.";
+"powerui.set_ok" = "Native charge limit set to %d%%.";
+"powerui.set_failed" = "Could not apply native charge limit.";

@@ -26,7 +26,7 @@ final class LaunchAtLoginService: ObservableObject {
             }
             refresh()
         } catch {
-            lastError = "Launch at Login requires running MacChargePilot from /Applications."
+            lastError = L10n.tr("launch_login.err.applications")
             refresh()
         }
     }
